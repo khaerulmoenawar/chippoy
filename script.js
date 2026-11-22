@@ -4,6 +4,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOW_POWER = REDUCE || !!(navigator.connection && navigator.connection.saveData) ||
+  (Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency <= 4) ||
+  (Number.isFinite(navigator.deviceMemory) && navigator.deviceMemory <= 4);
+if (LOW_POWER) document.documentElement.classList.add("perf-lite");
 const rand = (a, b) => a + Math.random() * (b - a);
 
 const memoryDetails = {
@@ -138,7 +142,7 @@ const galleryAssets = {
 /* ---------- ambient background (hearts + soft orbs), cheap and paused when not visible ---------- */
 function createHearts() {
   const box = $("#heartsContainer");
-  if (!box || REDUCE) return;
+  if (!box || REDUCE || LOW_POWER) return;
   const frag = document.createDocumentFragment();
   for (let i = 0; i < (FINE ? 26 : 12); i++) {
     const h = document.createElement("div");
@@ -150,7 +154,7 @@ function createHearts() {
 }
 function createAnimatedBackground() {
   const box = $("#animatedBg");
-  if (!box || REDUCE) return;
+  if (!box || REDUCE || LOW_POWER) return;
   const frag = document.createDocumentFragment();
   for (let i = 0; i < (FINE ? 9 : 5); i++) {
     const el = document.createElement("div");
@@ -237,6 +241,7 @@ function initCustomCursor() {
   }, { passive: true });
   document.addEventListener("mousedown", (e) => {
     c.classList.add("clicked");
+    if (LOW_POWER) return;
     const ring = document.createElement("div");
     ring.className = "click-effect";
     ring.style.translate = `${e.clientX - 10}px ${e.clientY - 10}px`;
