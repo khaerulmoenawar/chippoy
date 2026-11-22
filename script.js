@@ -197,8 +197,8 @@ function initThemeToggle() {
   const btn = $("#themeToggle"), root = document.documentElement, meta = $('meta[name="theme-color"]');
   const apply = (t) => {
     root.setAttribute("data-theme", t);
-    const i = btn.querySelector("i");
-    if (i) i.className = t === "pink" ? "fas fa-moon" : "fas fa-sun";
+    const u = btn.querySelector("use");
+    if (u) u.setAttribute("href", t === "pink" ? "#i-moon" : "#i-sun");
     if (meta) meta.content = t === "pink" ? "#fff9fb" : "#121212";
   };
   let saved = "pink";
@@ -317,7 +317,7 @@ function initMusicPlayer() {
   }
   const set = (playing, text) => {
     if (player) player.classList.toggle("playing", playing);
-    btn.innerHTML = `<i class="fas fa-${playing ? "pause" : "play"}"></i>`;
+    btn.innerHTML = `<svg class="ic"><use href="#i-${playing ? "pause" : "play"}"/></svg>`;
     btn.setAttribute("aria-pressed", String(playing));
     if (info) info.textContent = `November the 2nd - ${text}`;
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
@@ -577,8 +577,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initPopups();
   initGalleryAndLightbox();
   initLoveLock();
-  initMusicPlayer();
   initScrollFx();
   initCustomCursor();
+  document.readyState === "complete" ? initMusicPlayer() : addEventListener("load", initMusicPlayer, { once: true });
   (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => { createHearts(); createAnimatedBackground(); initAmbientPause(); });
 });
