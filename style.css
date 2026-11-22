@@ -63,8 +63,16 @@ body {
     no-repeat center;
 }
 
+.cursor.hover {
+  transform: scale(1.5);
+}
+
 .cursor.clicked {
   transform: scale(0.8);
+}
+
+.cursor.hover.clicked {
+  transform: scale(1.2);
 }
 
 .cursor-follower {
@@ -425,6 +433,7 @@ section.visible {
 }
 
 .note-icon {
+  text-align: center;
   font-size: 2.5rem;
   color: var(--primary);
   margin-bottom: 20px;
@@ -524,16 +533,21 @@ section.visible {
 .typewriter-text {
   overflow: hidden;
   white-space: nowrap;
-  margin: 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
   opacity: 0;
   border-right: 2px solid var(--primary);
 }
 
 .typewriter-text.typing {
   opacity: 1;
-  animation:
-    typing 3.5s steps(40, end),
-    blink-caret 0.75s step-end infinite;
+  animation-name: typing, blink-caret;
+  animation-duration: calc(var(--steps, 18) * 110ms), 0.75s;
+  animation-timing-function: steps(var(--steps, 18), end), step-end;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: backwards, none;
 }
 
 @keyframes typing {
@@ -541,7 +555,7 @@ section.visible {
     width: 0;
   }
   to {
-    width: 100%;
+    width: calc(var(--tw, 100%) + 2px);
   }
 }
 
@@ -605,6 +619,7 @@ section.visible {
 .memory-item {
   padding: 15px 40px;
   position: relative;
+  z-index: 2;
   width: 50%;
   opacity: 0;
   transform: translateY(50px);
@@ -645,7 +660,7 @@ section.visible {
   position: absolute;
   width: 20px;
   height: 20px;
-  right: -10px;
+  right: -51px;
   background-color: var(--card-bg);
   top: 25px;
   border-radius: 50%;
@@ -659,13 +674,30 @@ section.visible {
   position: absolute;
   width: 20px;
   height: 20px;
-  left: -10px;
+  left: -51px;
   background-color: var(--card-bg);
   top: 25px;
   border-radius: 50%;
   z-index: 1;
   box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
   border: 3px solid var(--primary);
+}
+
+.memory-content::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.memory-item:nth-child(odd) .memory-content::before {
+  right: -41px;
+}
+
+.memory-item:nth-child(even) .memory-content::before {
+  left: -41px;
 }
 
 .memory-date {
@@ -679,19 +711,6 @@ section.visible {
   margin-bottom: 15px;
   color: var(--dark);
   font-family: "Playfair Display", serif;
-}
-
-.memory-item[data-memory="second-year"] {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.memory-item[data-memory="second-year"] .memory-content {
-  border-left: 4px solid #764ba2;
-}
-
-.memory-item[data-memory="second-year"]:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3);
 }
 
 .promises {
@@ -879,14 +898,6 @@ section.visible {
   color: var(--text);
 }
 
-.heart-confetti {
-  position: fixed;
-  font-size: 20px;
-  opacity: 0;
-  z-index: 9999;
-  pointer-events: none;
-}
-
 .popup-modal {
   position: fixed;
   top: 0;
@@ -1000,7 +1011,8 @@ footer {
   color: var(--accent);
   font-size: 2.5rem;
   animation: heartbeat 1.5s infinite;
-  margin-bottom: 20px;
+  width: fit-content;
+  margin: 0 auto 20px;
 }
 
 @keyframes heartbeat {
@@ -1048,6 +1060,7 @@ footer {
 }
 
 .scroll-to-top:hover {
+  color: #fff;
   background: var(--dark);
   transform: translateY(-5px);
 }
@@ -1405,10 +1418,17 @@ body.popup-open { overflow: hidden; }
 ::view-transition-new(root) { z-index: 2; }
 html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: none !important; }
 
-/* phones and narrow windows (these rules used to be injected by the script) */
+/* touch / narrow windows: no custom cursor, comfortable tap targets */
 @media (pointer: coarse), (max-width: 768px) {
   * { cursor: auto !important; }
   .cursor, .cursor-follower, .click-effect { display: none !important; }
+  .animated-bg { opacity: 0.7; }
+  .music-control, .theme-toggle, .popup-close, .scroll-to-top { min-width: 44px; min-height: 44px; }
+}
+@media (pointer: coarse) { .image-lightbox-nav { display: none; } }
+
+/* phone-sized layouts (width only, so tablets keep the full two-sided timeline and desktop nav) */
+@media (max-width: 768px) {
   header { height: auto; min-height: 0; padding: 60px 20px; }
   h1 { font-size: 2.4rem; line-height: 1.15; }
   .subtitle { font-size: 1rem; margin-bottom: 18px; }
@@ -1416,15 +1436,21 @@ html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: n
   .countdown-item { padding: 12px 10px; min-width: 64px; }
   .gallery, .popup-gallery { grid-template-columns: 1fr; gap: 12px; }
   .gallery-item, .popup-gallery-item { height: 180px; border-radius: 12px; }
-  .music-player { left: 12px; bottom: 12px; padding: 10px 12px; border-radius: 12px; }
-  .music-control, .theme-toggle, .popup-close, .scroll-to-top { min-width: 44px; min-height: 44px; }
+  .music-player { left: 12px; bottom: 12px; padding: 10px 12px; border-radius: 12px; max-width: calc(100vw - 24px); }
+  .scroll-to-top { right: 16px; bottom: 92px; }
   .popup-content { padding: 18px; width: 94%; max-width: 720px; }
   .love-letter { padding: 22px; border-radius: 14px; }
-  .animated-bg { opacity: 0.7; }
   .nav-links { display: none; }
-  .memory-lane .lane-fill { left: 31px; margin-left: 0; }
-  .image-lightbox-nav { display: none; }
+  .memory-lane .lane-fill { left: 31px; margin-left: -3px; }
+  .memory-item:nth-child(n) .memory-content::after { left: -50px; right: auto; }
+  .memory-item:nth-child(n) .memory-content::before { left: -40px; right: auto; width: 39px; }
 }
+
+/* small phones: the logo must not run under the floating theme button */
+@media (max-width: 400px) { .logo { font-size: 1.7rem; } }
+
+/* the theme button floats over the right edge of the nav: keep the links clear of it */
+@media (min-width: 769px) { .nav-links { margin-right: 64px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -1479,7 +1505,7 @@ html.intro-pre header h1, html.intro-pre .countdown-item { opacity: 0; }
 
 .memory-lane .lane-heart { position: absolute; top: -10px; left: 50%; margin-left: -10px; width: 20px; height: 20px; z-index: 3; display: grid; place-items: center; font-size: 18px; line-height: 1; color: var(--primary); pointer-events: none; opacity: 0; transition: opacity 0.3s; filter: drop-shadow(0 0 8px rgba(255, 107, 139, 0.7)); animation: laneBeat 1.3s ease-in-out infinite; }
 @keyframes laneBeat { 0%, 100% { scale: 1; } 50% { scale: 1.3; } }
-@media (pointer: coarse), (max-width: 768px) { .memory-lane .lane-heart { left: 31px; margin-left: -10px; } }
+@media (max-width: 768px) { .memory-lane .lane-heart { left: 31px; margin-left: -10px; } }
 
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; margin-right: 8px; vertical-align: middle; }
 .eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--primary); transform-origin: bottom; transform: scaleY(0.25); animation: eqBar 0.9s ease-in-out infinite alternate; animation-play-state: paused; }
@@ -1490,4 +1516,8 @@ html.intro-pre header h1, html.intro-pre .countdown-item { opacity: 0; }
 /* phones: keep the popup title clear of the close button */
 @media (pointer: coarse), (max-width: 768px) { .popup-title { padding: 0 44px; font-size: clamp(1.5rem, 6.4vw, 2rem); line-height: 1.25; } }
 
-.ic { display: inline-block; height: 1em; width: auto; fill: currentColor; vertical-align: -0.125em; flex: none; }
+.ic { display: inline-block; height: 1em; width: 1.25em; fill: currentColor; vertical-align: -0.125em; flex: none; }
+[hidden] { display: none !important; }
+.nav-links a.active { color: var(--primary); }
+.scroll-to-top { color: var(--primary); }
+.scroll-to-top:hover { color: #fff; }

@@ -253,7 +253,7 @@ function initCustomCursor() {
   let on = false;
   document.addEventListener("mouseover", (e) => {
     const hit = !!(e.target.closest && e.target.closest(sel));
-    if (hit !== on) { on = hit; c.style.transform = hit ? "scale(1.5)" : ""; }
+    if (hit !== on) { on = hit; c.classList.toggle("hover", hit); }
   }, { passive: true });
 }
 
@@ -310,6 +310,7 @@ function initLoveLock() {
 }
 
 /* ---------- music ---------- */
+let musicCtl = null;
 function initMusicPlayer() {
   const btn = $("#playPauseBtn"), info = $(".music-info");
   const audio = new Audio("November the 2nd.aac");
@@ -327,20 +328,52 @@ function initMusicPlayer() {
     if (info) info.textContent = `November the 2nd - ${text}`;
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
   };
-  const play = () => audio.play().then(() => set(true, "Playing")).catch(() => set(false, "Click to play"));
+  let userPaused = false, ducked = false;
+  const gestures = ["pointerdown", "keydown"];
+  const disarm = () => gestures.forEach((t) => document.removeEventListener(t, arm, true));
+  const play = () => audio.play().then(() => { set(true, "Playing"); disarm(); }).catch((e) => { if (!e || e.name !== "AbortError") set(false, audio.error ? "Music unavailable" : "Click to play"); });
   const pause = () => { audio.pause(); set(false, "Paused"); };
-  btn.addEventListener("click", () => (audio.paused ? play() : pause()));
-  audio.addEventListener("error", () => set(false, "Music unavailable"));
+  const userPlay = () => { userPaused = false; ducked = false; play(); };
+  const userPause = () => { userPaused = true; ducked = false; pause(); };
+  /* browsers block sound until the visitor interacts: start the song on the first tap or key press instead of waiting for a click on the player */
+  function arm(e) {
+    if (userPaused || !audio.paused || audio.error) return;
+    if (player && player.contains(e.target)) return;
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    play();
+  }
+  btn.addEventListener("click", () => (audio.paused ? userPlay() : userPause()));
+  audio.addEventListener("error", () => { set(false, "Music unavailable"); disarm(); });
   if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
     navigator.mediaSession.metadata = new MediaMetadata({ title: "November the 2nd", artist: "Adhitya Sofyan" });
-    navigator.mediaSession.setActionHandler("play", play);
-    navigator.mediaSession.setActionHandler("pause", pause);
+    navigator.mediaSession.setActionHandler("play", userPlay);
+    navigator.mediaSession.setActionHandler("pause", userPause);
   }
+  /* the song steps aside while a video from the gallery plays, then comes back */
+  musicCtl = {
+    duck(on) {
+      if (on) { if (!audio.paused) { ducked = true; pause(); } }
+      else if (ducked) { ducked = false; if (!userPaused) play(); }
+    },
+  };
+  gestures.forEach((t) => document.addEventListener(t, arm, true));
   play();
 }
 
 /* ---------- popups ---------- */
 let lastFocus = null;
+/* keep Tab inside the open dialog or photo viewer */
+function trapTab(e) {
+  if (e.key !== "Tab") return;
+  const box = $(".image-lightbox-overlay") || $(".popup-modal.active");
+  if (!box) return;
+  const f = $$('button, a[href], video[controls], [tabindex]:not([tabindex="-1"])', box).filter((el) => !el.hidden && !el.disabled && el.getClientRects().length);
+  if (!f.length) { e.preventDefault(); return; }
+  const a = document.activeElement;
+  if (!box.contains(a)) { e.preventDefault(); f[0].focus(); }
+  else if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+}
 function openPopup(popup, trigger) {
   lastFocus = trigger || document.activeElement;
   popup.classList.add("active"); popup.setAttribute("aria-hidden", "false");
@@ -356,10 +389,13 @@ function closePopup(popup) {
 function initPopups() {
   $$(".popup-modal").forEach((p) => {
     p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-hidden", "true");
+    const title = $(".popup-title", p);
+    if (title) { if (!title.id) title.id = `${p.id}Title`; p.setAttribute("aria-labelledby", title.id); }
     p.addEventListener("click", (e) => { if (e.target === p) closePopup(p); });
     const x = $(".popup-close", p);
     if (x) x.addEventListener("click", () => closePopup(p));
   });
+  document.addEventListener("keydown", trapTab);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || $(".image-lightbox-overlay")) return;
     const a = $(".popup-modal.active");
@@ -403,6 +439,7 @@ function openLightbox(list, start) {
   document.body.appendChild(overlay); document.body.classList.add("popup-open");
   function show(dir) {
     const a = list[i]; let m;
+    if (musicCtl) musicCtl.duck(a.type === "video");
     if (a.type === "video") { m = document.createElement("video"); m.controls = true; m.autoplay = true; m.playsInline = true; m.src = a.src; }
     else { m = new Image(); m.decoding = "async"; m.alt = a.alt || "Our memory"; m.src = a.src; }
     m.className = "image-lightbox-media";
@@ -415,6 +452,7 @@ function openLightbox(list, start) {
   function go(d) { i = (i + d + list.length) % list.length; show(d); }
   function close() {
     document.removeEventListener("keydown", onKey);
+    if (musicCtl) musicCtl.duck(false);
     overlay.classList.remove("visible");
     setTimeout(() => {
       overlay.remove();
@@ -440,7 +478,10 @@ function openLightbox(list, start) {
 }
 function initGalleryAndLightbox() {
   const popup = $("#galleryPopup"), grid = $(".popup-gallery", popup);
-  popup.addEventListener("closed", () => grid.replaceChildren());
+  popup.addEventListener("closed", () => { grid.replaceChildren(); if (musicCtl) musicCtl.duck(false); });
+  grid.addEventListener("play", () => { if (musicCtl) musicCtl.duck(true); }, true);
+  grid.addEventListener("pause", () => { if (musicCtl) musicCtl.duck(false); }, true);
+  grid.addEventListener("ended", () => { if (musicCtl) musicCtl.duck(false); }, true);
   function populate(key) {
     const list = (galleryAssets[key] || galleryAssets["all-memories"]).slice(0, 6);
     grid.replaceChildren();
@@ -455,7 +496,7 @@ function initGalleryAndLightbox() {
         m.addEventListener("error", () => cell.classList.add("is-error"));
       }
       m.tabIndex = 0; m.setAttribute("role", "button");
-      const open = (e) => { e.stopPropagation(); openLightbox(list, idx); };
+      const open = (e) => { e.stopPropagation(); e.preventDefault(); $$("video", grid).forEach((v) => v.pause()); openLightbox(list, idx); };
       m.addEventListener("click", open);
       m.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } });
       cell.appendChild(m); grid.appendChild(cell);
@@ -477,9 +518,18 @@ function initGalleryAndLightbox() {
 }
 
 /* ---------- reveal on scroll (IntersectionObserver, replaces the scroll handler that re-measured everything) ---------- */
+let letterStarted = false;
 function startLetter() {
   const t = $("#typewriterGreeting");
-  if (t && !t.classList.contains("typing")) t.classList.add("typing");
+  if (!t || letterStarted) return;
+  letterStarted = true;
+  const go = () => {
+    t.style.setProperty("--tw", `${t.scrollWidth}px`);
+    t.style.setProperty("--steps", String([...t.textContent.trim()].length || 1));
+    t.classList.add("typing");
+  };
+  /* wait for the web fonts so the measured width is the final one */
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go, go);
 }
 function initReveal() {
   const targets = $$("section, .section-title, .note, .promise, .gallery-item, .memory-item, .love-letter, .letter-content p, .signature");
@@ -544,6 +594,23 @@ function initCountdown() {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCountdown(); });
 }
 
+/* ---------- nav: highlight the section being read ---------- */
+function initNavSpy() {
+  const links = $$(".nav-links a");
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const cur = byId.get(e.target.id);
+    links.forEach((l) => {
+      const on = l === cur;
+      l.classList.toggle("active", on);
+      if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
+    });
+  }), { rootMargin: "-45% 0px -54% 0px" });
+  $$("header, main > section").forEach((s) => io.observe(s));
+}
+
 /* ---------- scroll effects: one rAF-throttled handler (progress bar, memory-lane line, back-to-top) ---------- */
 function initScrollFx() {
   const top = $("#scrollToTop"), lane = $(".memory-lane");
@@ -583,6 +650,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initGalleryAndLightbox();
   initLoveLock();
   initScrollFx();
+  initNavSpy();
   initCustomCursor();
   document.readyState === "complete" ? initMusicPlayer() : addEventListener("load", initMusicPlayer, { once: true });
   (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => { createHearts(); createAnimatedBackground(); initAmbientPause(); });
