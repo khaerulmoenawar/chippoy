@@ -106,6 +106,12 @@ const memoryDetails = {
   },
 };
 
+/* small copies for grids and covers, mid-size copies for the viewer; the originals are the fallback */
+const thumb = (src) => "thumbs/" + src, view = (src) => "view/" + src;
+function setSrc(el, src, fallback) {
+  el.addEventListener("error", () => { if (el.src.indexOf(fallback) < 0) el.src = fallback; }, { once: true });
+  el.src = src;
+}
 const galleryAssets = {
   galleryTrigger: [
     { type: "image", src: "kw1.avif" },
@@ -502,13 +508,13 @@ function openLightbox(list, start) {
     const a = list[i]; let m;
     if (musicCtl) musicCtl.duck(a.type === "video");
     if (a.type === "video") { m = document.createElement("video"); m.controls = true; m.autoplay = true; m.playsInline = true; m.src = a.src; }
-    else { m = new Image(); m.decoding = "async"; m.alt = a.alt || "Our memory"; m.src = a.src; }
+    else { m = new Image(); m.decoding = "async"; m.alt = a.alt || "Our memory"; setSrc(m, view(a.src), a.src); }
     m.className = "image-lightbox-media";
     stage.replaceChildren(m);
     if (!REDUCE) m.animate([{ opacity: 0, transform: `translateX(${dir * 28}px) scale(0.98)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.2,0.8,0.2,1)" });
     count.textContent = `${i + 1} / ${list.length}`;
     prev.hidden = next.hidden = list.length < 2;
-    [1, -1].forEach((d) => { const n = list[(i + d + list.length) % list.length]; if (n.type !== "video") new Image().src = n.src; });
+    [1, -1].forEach((d) => { const n = list[(i + d + list.length) % list.length]; if (n.type !== "video") new Image().src = view(n.src); });
   }
   function go(d) { i = (i + d + list.length) % list.length; show(d); }
   function close() {
@@ -555,7 +561,7 @@ function initGalleryAndLightbox() {
       let m;
       if (a.type === "video") { m = document.createElement("video"); m.controls = true; m.preload = "metadata"; m.playsInline = true; m.src = a.src; }
       else {
-        m = new Image(); m.loading = "lazy"; m.decoding = "async"; m.alt = a.alt || "Our beautiful memory"; m.src = a.src;
+        m = new Image(); m.loading = "lazy"; m.decoding = "async"; m.alt = a.alt || "Our beautiful memory"; setSrc(m, thumb(a.src), a.src);
         m.addEventListener("load", () => cell.classList.add("loaded"));
         m.addEventListener("error", () => cell.classList.add("is-error"));
       }
@@ -570,7 +576,7 @@ function initGalleryAndLightbox() {
     const cover = (galleryAssets[el.id] || []).find((a) => a.type !== "video");
     if (cover) {
       const img = new Image();
-      img.className = "tile-cover"; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = cover.src;
+      img.className = "tile-cover"; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = thumb(cover.src);
       img.addEventListener("load", () => el.classList.add("has-cover"));
       el.prepend(img);
     }
