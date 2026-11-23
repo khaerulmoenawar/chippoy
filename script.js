@@ -108,8 +108,10 @@ const memoryDetails = {
 
 /* small copies for grids and covers, mid-size copies for the viewer; the originals are the fallback */
 const thumb = (src) => "thumbs/" + src, view = (src) => "view/" + src;
+const vsrc = (src) => "vsmall/" + src;
 function setSrc(el, src, fallback) {
-  el.addEventListener("error", () => { if (el.src.indexOf(fallback) < 0) el.src = fallback; }, { once: true });
+  let tried = false;
+  el.addEventListener("error", () => { if (!tried && src !== fallback) { tried = true; el.src = fallback; } });
   el.src = src;
 }
 const galleryAssets = {
@@ -507,7 +509,7 @@ function openLightbox(list, start) {
   function show(dir) {
     const a = list[i]; let m;
     if (musicCtl) musicCtl.duck(a.type === "video");
-    if (a.type === "video") { m = document.createElement("video"); m.controls = true; m.autoplay = true; m.playsInline = true; m.src = a.src; }
+    if (a.type === "video") { m = document.createElement("video"); m.controls = true; m.autoplay = true; m.playsInline = true; m.poster = thumb(a.src.replace(".webm", ".jpg")); setSrc(m, vsrc(a.src), a.src); }
     else { m = new Image(); m.decoding = "async"; m.alt = a.alt || "Our memory"; setSrc(m, view(a.src), a.src); }
     m.className = "image-lightbox-media";
     stage.replaceChildren(m);
@@ -559,7 +561,7 @@ function initGalleryAndLightbox() {
       const cell = document.createElement("div");
       cell.className = "popup-gallery-item";
       let m;
-      if (a.type === "video") { m = document.createElement("video"); m.controls = true; m.preload = "metadata"; m.playsInline = true; m.src = a.src; }
+      if (a.type === "video") { m = document.createElement("video"); m.controls = true; m.preload = "metadata"; m.playsInline = true; m.poster = thumb(a.src.replace(".webm", ".jpg")); setSrc(m, vsrc(a.src), a.src); }
       else {
         m = new Image(); m.loading = "lazy"; m.decoding = "async"; m.alt = a.alt || "Our beautiful memory"; setSrc(m, thumb(a.src), a.src);
         m.addEventListener("load", () => cell.classList.add("loaded"));
