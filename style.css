@@ -1555,3 +1555,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   body { background: #fff; color: #000; }
   section { padding: 30px 0; break-inside: avoid-page; }
 }
+
+/* ---- by the numbers ---- */
+.stat .ic { font-size: 2rem; margin-bottom: 12px; }
+.stat .stat-num { font-size: clamp(2.2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 8px; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat p { opacity: 0.85; }

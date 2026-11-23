@@ -359,7 +359,14 @@ function initMusicPlayer() {
   let userPaused = false, ducked = false;
   const gestures = ["pointerdown", "keydown"];
   const disarm = () => gestures.forEach((t) => document.removeEventListener(t, arm, true));
-  const play = () => audio.play().then(() => { set(true, "Playing"); disarm(); }).catch((e) => { if (!e || e.name !== "AbortError") set(false, audio.error ? "Music unavailable" : "Click to play"); });
+  let fadeRaf = 0;
+  const fadeTo = (v, ms) => {
+    cancelAnimationFrame(fadeRaf);
+    const v0 = audio.volume, t0 = performance.now();
+    const st = (n) => { const p = Math.min(1, (n - t0) / ms); audio.volume = v0 + (v - v0) * p; if (p < 1) fadeRaf = requestAnimationFrame(st); };
+    fadeRaf = requestAnimationFrame(st);
+  };
+  const play = () => { audio.volume = 0; return audio.play().then(() => { fadeTo(1, 1800); set(true, "Playing"); disarm(); }).catch((e) => { if (!e || e.name !== "AbortError") set(false, audio.error ? "Music unavailable" : "Click to play"); }); };
   const pause = () => { audio.pause(); set(false, "Paused"); };
   const userPlay = () => { userPaused = false; ducked = false; play(); };
   const userPause = () => { userPaused = true; ducked = false; pause(); };
@@ -625,6 +632,30 @@ function setYears(y) {
   const w = YEAR_WORDS[y] || String(y);
   $$("[data-years]").forEach((e) => { if (e.textContent !== w) e.textContent = w; });
 }
+let TOTAL_DAYS = 0;
+/* ---------- "by the numbers": count up once when the cards scroll into view ---------- */
+function initStats() {
+  const els = $$(".stat-num");
+  if (!els.length) return;
+  const val = { days: () => TOTAL_DAYS, weeks: () => Math.floor(TOTAL_DAYS / 7), moons: () => Math.floor(TOTAL_DAYS / 29.53), hours: () => TOTAL_DAYS * 24 };
+  const fmt = (n) => Math.round(n).toLocaleString();
+  const run = (el) => {
+    const f = val[el.dataset.stat];
+    if (!f) return;
+    const end = f();
+    if (REDUCE) { el.textContent = fmt(end); return; }
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / 1800);
+      el.textContent = fmt(end * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!("IntersectionObserver" in window)) { els.forEach(run); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: 0.6 });
+  els.forEach((el) => io.observe(el));
+}
 const pad2 = (v) => String(v).padStart(2, "0");
 function updateCountdown() {
   const n = {};
@@ -635,6 +666,7 @@ function updateCountdown() {
   setText("years", y); setYears(y); setText("months", mo); setText("days", d); setText("hours", pad2(n.hour)); setText("minutes", pad2(n.minute)); setText("seconds", pad2(n.second));
   const today = Date.UTC(n.year, n.month - 1, n.day);
   const total = Math.floor((today - Date.UTC(2023, 10, 2)) / 864e5);
+  TOTAL_DAYS = total;
   const ny = n.month > 11 || (n.month === 11 && n.day > 2) ? n.year + 1 : n.year;
   const left = Math.round((Date.UTC(ny, 10, 2) - today) / 864e5);
   let sub = $("#countdownSub");
@@ -701,7 +733,7 @@ function initScrollFx() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  [initIntro, initThemeToggle, initReveal, initCountdown, initPopups, initGalleryAndLightbox, initLoveLock, initScrollFx, initNavSpy, initCustomCursor].forEach(safe);
+  [initIntro, initThemeToggle, initReveal, initCountdown, initStats, initPopups, initGalleryAndLightbox, initLoveLock, initScrollFx, initNavSpy, initCustomCursor].forEach(safe);
   safe(function music() { document.readyState === "complete" ? initMusicPlayer() : addEventListener("load", () => safe(initMusicPlayer), { once: true }); });
   (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => [createHearts, createAnimatedBackground, initAmbientPause].forEach(safe));
 });
