@@ -575,12 +575,21 @@ function initGalleryAndLightbox() {
     });
   }
   $$(".gallery-item").forEach((el, n) => {
-    const cover = (galleryAssets[el.id] || []).find((a) => a.type !== "video");
+    const items = galleryAssets[el.id] || [];
+    const photo = items.find((a) => a.type !== "video"), clip = items.find((a) => a.type === "video");
+    /* a video tile uses the first frame of its first clip as the cover, with a small play badge */
+    const cover = photo ? { src: thumb(photo.src) } : clip ? { src: thumb(clip.src.replace(".webm", ".jpg")) } : null;
     if (cover) {
       const img = new Image();
-      img.className = "tile-cover"; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = thumb(cover.src);
+      img.className = "tile-cover"; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = cover.src;
       img.addEventListener("load", () => el.classList.add("has-cover"));
       el.prepend(img);
+      if (!photo) {
+        const badge = document.createElement("span");
+        badge.className = "tile-play"; badge.setAttribute("aria-hidden", "true");
+        badge.innerHTML = '<svg class="ic"><use href="#i-play"/></svg>';
+        el.appendChild(badge);
+      }
     }
     el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", `Open memories gallery ${n + 1}`);
     const open = () => { populate(el.id || "all-memories"); openPopup(popup, el); };
