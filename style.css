@@ -131,13 +131,13 @@ body {
   justify-content: center;
 }
 
-.theme-toggle:focus,
-.music-control:focus,
-.popup-close:focus,
-.scroll-to-top:focus,
-.nav-links a:focus,
-.gallery-item:focus,
-.memory-content:focus {
+.theme-toggle:focus-visible,
+.music-control:focus-visible,
+.popup-close:focus-visible,
+.scroll-to-top:focus-visible,
+.nav-links a:focus-visible,
+.gallery-item:focus-visible,
+.memory-content:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--primary);
 }
@@ -1521,3 +1521,37 @@ html.intro-pre header h1, html.intro-pre .countdown-item { opacity: 0; }
 .nav-links a.active { color: var(--primary); }
 .scroll-to-top { color: var(--primary); }
 .scroll-to-top:hover { color: #fff; }
+
+
+/* ==========================================================================
+   FINAL POLISH ROUND
+   ========================================================================== */
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--primary) transparent; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
+::selection { background: var(--primary); color: #fff; }
+
+/* clock digits keep a fixed width so the tiles do not jitter every second */
+.countdown-number { font-variant-numeric: tabular-nums; }
+
+/* the broken-photo heart is positioned against its own tile, not the whole popup */
+.popup-gallery-item { position: relative; }
+
+/* greeting: once typed, let it wrap instead of clipping on narrow screens */
+.typewriter-text.typed { white-space: normal; width: auto; }
+
+/* previous / next memory */
+.popup-pager { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; }
+.popup-step { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--primary); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease; }
+.popup-step:hover:not(:disabled) { transform: scale(1.1); background: var(--dark); }
+.popup-step:disabled { opacity: 0.3; cursor: default; }
+.popup-count { min-width: 64px; text-align: center; font-size: 0.9rem; letter-spacing: 0.12em; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* keep long popups from scrolling the page behind them */
+.popup-modal { overscroll-behavior: contain; }
+
+/* printing: just the story, no floating controls or effects */
+@media print {
+  .cursor, .cursor-follower, .animated-bg, .hearts-bg, .music-player, .theme-toggle, .scroll-to-top, .scroll-progress, .nav-container, .popup-modal, .fx-particle { display: none !important; }
+  body { background: #fff; color: #000; }
+  section { padding: 30px 0; break-inside: avoid-page; }
+}

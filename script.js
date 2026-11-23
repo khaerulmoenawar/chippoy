@@ -1,4 +1,4 @@
-/* November the 2nd - same love, smoother and lighter */
+/* November the 2nd - same love, smoother, lighter and sturdier */
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -9,6 +9,24 @@ const LOW_POWER = REDUCE || !!(navigator.connection && navigator.connection.save
   (Number.isFinite(navigator.deviceMemory) && navigator.deviceMemory <= 4);
 if (LOW_POWER) document.documentElement.classList.add("perf-lite");
 const rand = (a, b) => a + Math.random() * (b - a);
+/* one broken piece must never take the rest of the page down with it */
+const safe = (fn) => { try { fn(); } catch (e) { if (window.console) console.warn(fn.name || "init", e); } };
+
+/* back button / swipe-back closes the open popup or photo instead of leaving the page */
+const layers = [];
+function pushLayer(closeFn) {
+  layers.push(closeFn);
+  try { history.pushState({ layer: layers.length }, ""); } catch (e) { closeFn.noHistory = true; }
+}
+function requestClose() {
+  const fn = layers[layers.length - 1];
+  if (!fn) return;
+  if (fn.noHistory) { layers.pop(); fn(); } else history.back();
+}
+addEventListener("popstate", () => {
+  const keep = (history.state && history.state.layer) || 0;
+  while (layers.length > keep) layers.pop()();
+});
 
 const memoryDetails = {
   "first-date": {
@@ -38,16 +56,16 @@ const memoryDetails = {
   "your-birthday": {
     title: "Your First Birthday Celebration as My Love",
     content: `
-            <p>July 28, 2024 (well 29 July to be precised) became a testament to love's creativity when resources were scarce but affection overflowed. Your first birthday celebration during our relationship challenged me to find magic in simplicity, and what emerged was more beautiful than any store-bought gift.</p>
+            <p>July 28, 2024 (well, 29 July to be precise) became a testament to love's creativity when resources were scarce but affection overflowed. Your first birthday celebration during our relationship challenged me to find magic in simplicity, and what emerged was more beautiful than any store-bought gift.</p>
             <p>The cake that my mother and sister baked with such heartfelt effort - though not quite bakery-perfect - represented something purer: the welcoming of you into our family fold. Their slightly lopsided creation became a symbol of how many hearts you had touched.</p>
-            <p>Our adventure at Bogor Botanical Gardens, punctuated by sudden rain showers that we have to wait there until the rain stopped, became our liquid sunshine memory. Getting drenched together felt like nature's blessing on our journey, washing us clean for the beautiful year ahead.</p>
+            <p>Our adventure at Bogor Botanical Gardens, punctuated by sudden rain showers that we had to wait out until the rain stopped, became our liquid sunshine memory. Getting drenched together felt like nature's blessing on our journey, washing us clean for the beautiful year ahead.</p>
         `,
   },
   "our-graduation": {
     title: "Our Graduation Day & Family Encounters",
     content: `
             <p>September 19, 2024 marked not just our academic achievement but the beautiful merging of our worlds. As we stood there in our graduation gowns, we were celebrating more than degrees - we were honoring the journey we had navigated together.</p>
-            <p>The profound moment you met my families, and I first met you mother, felt like the official weaving of our lives together. These weren't just first meetings; they were the beginning of family bonds that would strengthen and grow alongside our love.</p>
+            <p>The profound moment you met my families, and I first met your mother, felt like the official weaving of our lives together. These weren't just first meetings; they were the beginning of family bonds that would strengthen and grow alongside our love.</p>
             <p>That day symbolized how far we had come - not just as individuals pursuing dreams, but as partners building a future. Our families' proud smiles reflected the joy we had found in each other, making the achievement doubly sweet.</p>
         `,
   },
@@ -67,6 +85,13 @@ const memoryDetails = {
             <p>I'll always cherish our first movie date during this period - a simple evening that felt like an oasis in our busy lives. Sitting there in the dark theater, your hand in mine, we forgot about resumes and applications and just existed together. The shared laughter during the comedy scenes and the comfortable silence during the dramatic moments reminded me that despite our separate struggles, we were still very much together in what mattered most.</p>
             <p>This chapter taught us that love isn't always about being in the same place physically or even emotionally every moment. Sometimes, it's about trusting that the other person is fighting their own battles while still holding space for you in their heart. Our separate journeys didn't pull us apart; they showed us that our bond could withstand the pressure of real-world challenges.</p>
             <p>Through job rejections and scholarship applications, through quiet weeks and brief meetings, we learned to love each other not just in the grand romantic moments, but in the mundane, difficult spaces of adult life. And somehow, that felt even more meaningful than all the dramatic declarations of our first year.</p>
+        `,
+  },
+  "third-year": {
+    title: "Three Years of Us",
+    content: `
+            <p>Three years ago, on a golden afternoon at GBK, a simple hello became everything. 1,096 days later, I still choose that afternoon, and I still choose you.</p>
+            <p>Through celebrations and rainy days, through distance and every season in between, we kept finding our way back to each other. Here's to the years behind us, and to every year still waiting for us.</p>
         `,
   },
   today: {
@@ -199,6 +224,7 @@ function initIntro() {
 /* ---------- theme ---------- */
 function initThemeToggle() {
   const btn = $("#themeToggle"), root = document.documentElement, meta = $('meta[name="theme-color"]');
+  if (!btn) return;
   const apply = (t) => {
     root.setAttribute("data-theme", t);
     const u = btn.querySelector("use");
@@ -207,7 +233,7 @@ function initThemeToggle() {
   };
   let saved = "pink";
   try { saved = localStorage.getItem("anniversaryTheme") || "pink"; } catch (e) {}
-  apply(saved);
+  apply(saved === "dark" ? "dark" : "pink");
   btn.addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "pink" ? "dark" : "pink";
     const flip = () => { apply(next); try { localStorage.setItem("anniversaryTheme", next); } catch (e) {} };
@@ -262,8 +288,9 @@ function spawn(text, style, frames, opts) {
   const el = document.createElement("div");
   el.className = "fx-particle"; el.setAttribute("aria-hidden", "true"); el.textContent = text;
   Object.assign(el.style, style);
+  el.style.opacity = "0";
   document.body.appendChild(el);
-  const a = el.animate(frames, Object.assign({ fill: "both" }, opts));
+  const a = el.animate(frames, Object.assign({ fill: "forwards" }, opts));
   a.onfinish = () => el.remove();
 }
 function palette() {
@@ -313,6 +340,7 @@ function initLoveLock() {
 let musicCtl = null;
 function initMusicPlayer() {
   const btn = $("#playPauseBtn"), info = $(".music-info");
+  if (!btn) return;
   const audio = new Audio("November the 2nd.aac");
   audio.loop = true;
   const player = $(".music-player");
@@ -375,12 +403,14 @@ function trapTab(e) {
   else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
 }
 function openPopup(popup, trigger) {
-  lastFocus = trigger || document.activeElement;
+  const already = popup.classList.contains("active");
+  if (!already) { lastFocus = trigger || document.activeElement; pushLayer(() => closePopup(popup)); }
   popup.classList.add("active"); popup.setAttribute("aria-hidden", "false");
   document.body.classList.add("popup-open");
-  setTimeout(() => { const b = $(".popup-close", popup); if (b) b.focus({ preventScroll: true }); }, 60);
+  setTimeout(() => { const b = $(".popup-close", popup); if (b && !popup.contains(document.activeElement)) b.focus({ preventScroll: true }); }, 60);
 }
 function closePopup(popup) {
+  if (!popup.classList.contains("active")) return;
   popup.classList.remove("active"); popup.setAttribute("aria-hidden", "true");
   popup.dispatchEvent(new Event("closed"));
   if (!$(".popup-modal.active") && !$(".image-lightbox-overlay")) document.body.classList.remove("popup-open");
@@ -391,26 +421,48 @@ function initPopups() {
     p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-hidden", "true");
     const title = $(".popup-title", p);
     if (title) { if (!title.id) title.id = `${p.id}Title`; p.setAttribute("aria-labelledby", title.id); }
-    p.addEventListener("click", (e) => { if (e.target === p) closePopup(p); });
+    p.addEventListener("click", (e) => { if (e.target === p) requestClose(); });
     const x = $(".popup-close", p);
-    if (x) x.addEventListener("click", () => closePopup(p));
+    if (x) x.addEventListener("click", requestClose);
   });
   document.addEventListener("keydown", trapTab);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || $(".image-lightbox-overlay")) return;
-    const a = $(".popup-modal.active");
-    if (a) closePopup(a);
+    if ($(".popup-modal.active")) requestClose();
   });
   const memory = $("#memoryPopup");
-  $$(".memory-content").forEach((el) => {
+  const cards = $$(".memory-content").filter((el) => memoryDetails[el.getAttribute("data-memory")]);
+  if (!memory || !cards.length) return;
+  const titleEl = $("#memoryPopupTitle"), bodyEl = $("#memoryPopupContent"), box = $(".popup-content", memory);
+  /* previous / next story, so a whole timeline can be read without closing the box each time */
+  let pager = null, count = null, prevB = null, nextB = null, cur = 0;
+  if (box && cards.length > 1) {
+    pager = document.createElement("div"); pager.className = "popup-pager";
+    const mk = (cls, label, html) => { const b = document.createElement("button"); b.type = "button"; b.className = `popup-step ${cls}`; b.setAttribute("aria-label", label); b.innerHTML = html; return b; };
+    prevB = mk("prev", "Previous memory", "&#8249;"); nextB = mk("next", "Next memory", "&#8250;");
+    count = document.createElement("span"); count.className = "popup-count"; count.setAttribute("aria-live", "polite");
+    pager.append(prevB, count, nextB); box.appendChild(pager);
+    prevB.addEventListener("click", () => show(cur - 1, -1));
+    nextB.addEventListener("click", () => show(cur + 1, 1));
+    document.addEventListener("keydown", (e) => {
+      if (!memory.classList.contains("active") || $(".image-lightbox-overlay")) return;
+      if (e.key === "ArrowRight") show(cur + 1, 1); else if (e.key === "ArrowLeft") show(cur - 1, -1);
+    });
+  }
+  function show(i, dir) {
+    if (i < 0 || i >= cards.length) return;
+    cur = i;
+    const m = memoryDetails[cards[i].getAttribute("data-memory")];
+    titleEl.textContent = m.title; bodyEl.innerHTML = m.content;
+    if (box) box.scrollTop = 0;
+    if (count) count.textContent = `${i + 1} / ${cards.length}`;
+    if (prevB) prevB.disabled = i === 0;
+    if (nextB) nextB.disabled = i === cards.length - 1;
+    if (dir && !REDUCE && box && box.animate) [titleEl, bodyEl].forEach((n) => n.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(0.19,1,0.22,1)" }));
+  }
+  cards.forEach((el, n) => {
     el.setAttribute("role", "button"); el.tabIndex = 0;
-    const open = () => {
-      const m = memoryDetails[el.getAttribute("data-memory")];
-      if (!m) return;
-      $("#memoryPopupTitle").textContent = m.title;
-      $("#memoryPopupContent").innerHTML = m.content;
-      openPopup(memory, el);
-    };
+    const open = () => { show(n, 0); openPopup(memory, el); };
     el.addEventListener("click", open);
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   });
@@ -432,11 +484,13 @@ function openLightbox(list, start) {
     b.addEventListener("click", (e) => { e.stopPropagation(); fn(); });
     overlay.appendChild(b); return b;
   };
-  const closeBtn = btn("image-lightbox-close", "Close", "&times;", close);
+  const closeBtn = btn("image-lightbox-close", "Close", "&times;", requestClose);
   const prev = btn("image-lightbox-nav prev", "Previous", "&#8249;", () => go(-1));
   const next = btn("image-lightbox-nav next", "Next", "&#8250;", () => go(1));
   overlay.appendChild(count);
   document.body.appendChild(overlay); document.body.classList.add("popup-open");
+  let closed = false;
+  pushLayer(close);
   function show(dir) {
     const a = list[i]; let m;
     if (musicCtl) musicCtl.duck(a.type === "video");
@@ -451,6 +505,8 @@ function openLightbox(list, start) {
   }
   function go(d) { i = (i + d + list.length) % list.length; show(d); }
   function close() {
+    if (closed) return;
+    closed = true;
     document.removeEventListener("keydown", onKey);
     if (musicCtl) musicCtl.duck(false);
     overlay.classList.remove("visible");
@@ -461,12 +517,12 @@ function openLightbox(list, start) {
     }, 260);
   }
   function onKey(e) {
-    if (e.key === "Escape") close();
+    if (e.key === "Escape") requestClose();
     else if (e.key === "ArrowRight") go(1);
     else if (e.key === "ArrowLeft") go(-1);
   }
   document.addEventListener("keydown", onKey);
-  overlay.addEventListener("click", (e) => { if (e.target === overlay || e.target === stage) close(); });
+  overlay.addEventListener("click", (e) => { if (e.target === overlay || e.target === stage) requestClose(); });
   let sx = 0, sy = 0;
   overlay.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   overlay.addEventListener("touchend", (e) => {
@@ -477,7 +533,8 @@ function openLightbox(list, start) {
   show(0); closeBtn.focus({ preventScroll: true });
 }
 function initGalleryAndLightbox() {
-  const popup = $("#galleryPopup"), grid = $(".popup-gallery", popup);
+  const popup = $("#galleryPopup"), grid = popup && $(".popup-gallery", popup);
+  if (!popup || !grid) return;
   popup.addEventListener("closed", () => { grid.replaceChildren(); if (musicCtl) musicCtl.duck(false); });
   grid.addEventListener("play", () => { if (musicCtl) musicCtl.duck(true); }, true);
   grid.addEventListener("pause", () => { if (musicCtl) musicCtl.duck(false); }, true);
@@ -527,6 +584,7 @@ function startLetter() {
     t.style.setProperty("--tw", `${t.scrollWidth}px`);
     t.style.setProperty("--steps", String([...t.textContent.trim()].length || 1));
     t.classList.add("typing");
+    t.addEventListener("animationend", (e) => { if (e.animationName === "typing") t.classList.add("typed"); });
   };
   /* wait for the web fonts so the measured width is the final one */
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go, go);
@@ -567,19 +625,20 @@ function setYears(y) {
   const w = YEAR_WORDS[y] || String(y);
   $$("[data-years]").forEach((e) => { if (e.textContent !== w) e.textContent = w; });
 }
+const pad2 = (v) => String(v).padStart(2, "0");
 function updateCountdown() {
   const n = {};
   JAKARTA.formatToParts(new Date()).forEach((p) => { if (p.type !== "literal") n[p.type] = +p.value; });
   let y = n.year - 2023, mo = n.month - 11, d = n.day - 2;
   if (d < 0) { d += new Date(Date.UTC(n.year, n.month - 1, 0)).getUTCDate(); mo--; }
   if (mo < 0) { mo += 12; y--; }
-  setText("years", y); setYears(y); setText("months", mo); setText("days", d); setText("hours", n.hour); setText("minutes", n.minute); setText("seconds", n.second);
+  setText("years", y); setYears(y); setText("months", mo); setText("days", d); setText("hours", pad2(n.hour)); setText("minutes", pad2(n.minute)); setText("seconds", pad2(n.second));
   const today = Date.UTC(n.year, n.month - 1, n.day);
   const total = Math.floor((today - Date.UTC(2023, 10, 2)) / 864e5);
   const ny = n.month > 11 || (n.month === 11 && n.day > 2) ? n.year + 1 : n.year;
   const left = Math.round((Date.UTC(ny, 10, 2) - today) / 864e5);
   let sub = $("#countdownSub");
-  if (!sub) { sub = document.createElement("p"); sub.id = "countdownSub"; sub.className = "countdown-sub"; $(".countdown").after(sub); }
+  if (!sub) { const cd = $(".countdown"); if (!cd) return; sub = document.createElement("p"); sub.id = "countdownSub"; sub.className = "countdown-sub"; cd.after(sub); }
   const text = left === 0 ? `Happy anniversary! ${total.toLocaleString()} days of us` : `${total.toLocaleString()} days together \u00b7 ${left.toLocaleString()} days until our next anniversary`;
   if (sub.textContent !== text) sub.textContent = text;
   if (left === 0 && !REDUCE) {
@@ -613,7 +672,7 @@ function initNavSpy() {
 
 /* ---------- scroll effects: one rAF-throttled handler (progress bar, memory-lane line, back-to-top) ---------- */
 function initScrollFx() {
-  const top = $("#scrollToTop"), lane = $(".memory-lane");
+  const top = $("#scrollToTop") || document.createElement("a"), lane = $(".memory-lane");
   const bar = document.createElement("div"); bar.className = "scroll-progress"; bar.setAttribute("aria-hidden", "true");
   document.body.appendChild(bar);
   let fill = null;
@@ -642,16 +701,7 @@ function initScrollFx() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initIntro();
-  initThemeToggle();
-  initReveal();
-  initCountdown();
-  initPopups();
-  initGalleryAndLightbox();
-  initLoveLock();
-  initScrollFx();
-  initNavSpy();
-  initCustomCursor();
-  document.readyState === "complete" ? initMusicPlayer() : addEventListener("load", initMusicPlayer, { once: true });
-  (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => { createHearts(); createAnimatedBackground(); initAmbientPause(); });
+  [initIntro, initThemeToggle, initReveal, initCountdown, initPopups, initGalleryAndLightbox, initLoveLock, initScrollFx, initNavSpy, initCustomCursor].forEach(safe);
+  safe(function music() { document.readyState === "complete" ? initMusicPlayer() : addEventListener("load", () => safe(initMusicPlayer), { once: true }); });
+  (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => [createHearts, createAnimatedBackground, initAmbientPause].forEach(safe));
 });
