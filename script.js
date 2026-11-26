@@ -746,8 +746,14 @@ function initLoveLock() {
 }
 
 /* ---------- interactive wax-sealed heirloom love letter ---------- */
-let letterOpenedOnce = false;
+let letterTimers = [];
+function clearLetterTimers() {
+  letterTimers.forEach((id) => clearTimeout(id));
+  letterTimers = [];
+}
+
 function triggerLetterCascade() {
+  clearLetterTimers();
   const greeting = $("#typewriterGreeting");
   const paragraphs = $$(".letter-content p:not(.typewriter-text)");
   const sig = $(".signature");
@@ -759,7 +765,7 @@ function triggerLetterCascade() {
     return;
   }
 
-  if (greeting && !greeting.classList.contains("typed")) {
+  if (greeting) {
     const startTyping = () => {
       greeting.classList.remove("typing", "typed");
       greeting.style.setProperty("--tw", `${greeting.scrollWidth}px`);
@@ -774,49 +780,70 @@ function triggerLetterCascade() {
         { once: true }
       );
     };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(startTyping, startTyping);
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(
+      startTyping,
+      startTyping
+    );
   }
 
   paragraphs.forEach((p, idx) => {
-    setTimeout(() => p.classList.add("visible"), 420 + idx * 140);
+    letterTimers.push(setTimeout(() => p.classList.add("visible"), 360 + idx * 120));
   });
   if (sig) {
-    setTimeout(() => sig.classList.add("visible"), 420 + paragraphs.length * 140 + 140);
+    letterTimers.push(setTimeout(() => sig.classList.add("visible"), 360 + paragraphs.length * 120 + 120));
   }
 }
 
 function initLoveLetter() {
   const stage = $("#letterStage");
+  const envelope = $("#letterEnvelope");
   const sealBtn = $("#waxSealBtn");
   const refoldBtn = $("#letterRefoldBtn");
   if (!stage) return;
 
-  if (REDUCE) {
+  const openLetter = (originEl) => {
+    if (stage.classList.contains("is-open")) return;
+    if (!REDUCE) {
+      const target = originEl || sealBtn || envelope;
+      if (target) {
+        const r = target.getBoundingClientRect();
+        heartBurst(r.left + r.width / 2, r.top + r.height / 2, 14);
+      }
+      playSoftChime([440, 554.37, 659.25], 0.03);
+    }
     stage.classList.add("is-open");
-    triggerLetterCascade();
-    return;
-  }
+    requestAnimationFrame(() => triggerLetterCascade());
+  };
+
+  const sealLetter = () => {
+    if (!stage.classList.contains("is-open")) return;
+    clearLetterTimers();
+    stage.classList.remove("is-open");
+    const greeting = $("#typewriterGreeting");
+    if (greeting) greeting.classList.remove("typing", "typed");
+    $$(".letter-content p:not(.typewriter-text)").forEach((p) => p.classList.remove("visible"));
+    const sig = $(".signature");
+    if (sig) sig.classList.remove("visible");
+    playSoftChime([554.37, 440], 0.022);
+    stage.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
+    if (sealBtn) setTimeout(() => sealBtn.focus({ preventScroll: true }), 80);
+  };
 
   if (sealBtn) {
-    sealBtn.addEventListener("click", () => {
-      const r = sealBtn.getBoundingClientRect();
-      heartBurst(r.left + r.width / 2, r.top + r.height / 2, 14);
-      playSoftChime([440, 554.37, 659.25], 0.03);
-      stage.classList.add("is-open");
-      letterOpenedOnce = true;
-      requestAnimationFrame(() => triggerLetterCascade());
+    sealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openLetter(sealBtn);
     });
   }
 
+  if (envelope) {
+    envelope.addEventListener("click", () => openLetter(sealBtn || envelope));
+  }
+
   if (refoldBtn) {
-    refoldBtn.addEventListener("click", () => {
-      stage.classList.remove("is-open");
-      const greeting = $("#typewriterGreeting");
-      if (greeting) greeting.classList.remove("typing", "typed");
-      $$(".letter-content p:not(.typewriter-text)").forEach((p) => p.classList.remove("visible"));
-      const sig = $(".signature");
-      if (sig) sig.classList.remove("visible");
-      stage.scrollIntoView({ behavior: "smooth", block: "center" });
+    refoldBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sealLetter();
     });
   }
 }
@@ -1279,8 +1306,7 @@ function openLightbox(list, start, options = {}) {
   const prevBtn = mkNav("prev", "Previous memory", "chevron-left", -1);
   const nextBtn = mkNav("next", "Next memory", "chevron-right", 1);
   const mediaSlot = document.createElement("div");
-  mediaSlot.style.cssText =
-    "display:grid;place-items:center;width:100%;height:100%;max-width:100%;max-height:100%;";
+  mediaSlot.className = "lb-media-slot";
   stage.appendChild(mediaSlot);
   overlay.appendChild(stage);
 
