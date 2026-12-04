@@ -1335,6 +1335,7 @@ function initMusicPlayer() {
   const vinylTime = $("#vinylTime");
 
   if (!btn) return;
+  if (player && innerWidth <= 768) player.classList.add("is-compact");
 
   const audio = new Audio("November the 2nd.aac");
   audio.loop = true;

@@ -1238,7 +1238,8 @@ section {
   transform: translateY(-2px);
 }
 
-.vault-tab.active {
+.vault-tab.active,
+.vault-tab.active:hover {
   background: var(--rose);
   border-color: var(--rose);
   color: #fff;
@@ -4348,6 +4349,24 @@ html.theme-vt *::after {
 
   .stat-card {
     padding: 22px 14px 20px;
+  }
+
+  .archive-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .archive-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .archive-actions .btn-ghost,
+  .archive-actions .btn-primary {
+    flex: 1 1 auto;
+    padding: 0 14px;
+    font-size: 0.83rem;
   }
 
   .vault-tabs {
