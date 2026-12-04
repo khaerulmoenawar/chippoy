@@ -3,26 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fbf7f3" />
+    <meta name="theme-color" content="#fbf7f2" />
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="November the 2nd — an heirloom anniversary keepsake celebrating our story, our memories, and a love letter since November 2, 2023."
+      content="November the 2nd — Collector's Edition anniversary gift vault, curated photo & film archive, vinyl keepsake, and love letter celebrating our journey since November 2, 2023."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="November the 2nd — Our Beautiful Journey" />
+    <meta property="og:title" content="November the 2nd — Anniversary Gift &amp; Memory Vault" />
     <meta
       property="og:description"
-      content="Celebrating our love since November 2, 2023 — our story, our memories, and a love letter."
+      content="A curated collector's edition of our anniversary gifts, memories, films, and love letter since November 2, 2023."
     />
     <meta property="og:image" content="thumbs/lv1.avif" />
     <meta property="og:site_name" content="November the 2nd" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="November the 2nd — Our Beautiful Journey" />
+    <meta name="twitter:title" content="November the 2nd — Anniversary Gift &amp; Memory Vault" />
     <meta
       name="twitter:description"
-      content="Our anniversary, our memories, and a love letter."
+      content="Our anniversary gifts, curated memories, and a love letter."
     />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -37,7 +37,7 @@
           if (t === "dark") {
             document.documentElement.setAttribute("data-theme", "dark");
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.content = "#161110";
+            if (m) m.content = "#151110";
           } else {
             document.documentElement.setAttribute("data-theme", "pink");
           }
@@ -72,6 +72,10 @@
           white-space: normal !important;
           border-right: 0 !important;
         }
+        .vault-panel {
+          display: block !important;
+          margin-bottom: 24px;
+        }
         .letter-envelope {
           display: none !important;
         }
@@ -86,7 +90,7 @@
       </style>
     </noscript>
 
-    <title>November the 2nd — Our Beautiful Journey</title>
+    <title>November the 2nd — Anniversary Gift &amp; Memory Vault</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,7 +111,7 @@
   </head>
 
   <body>
-    <!-- Minimalist bespoke icon sprite -->
+    <!-- Bespoke minimalist icon sprite -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="i-moon" viewBox="0 0 24 24">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -125,23 +129,25 @@
         <path d="M18 6L6 18M6 6l12 12" />
       </symbol>
       <symbol id="i-play" viewBox="0 0 24 24">
-        <path class="ic-fill" d="M7.5 4.8a1.2 1.2 0 0 1 1.82-1.03l11.2 6.72a1.2 1.2 0 0 1 0 2.06l-11.2 6.72A1.2 1.2 0 0 1 7.5 18.24V4.8z" />
+        <path
+          class="ic-fill"
+          d="M7.5 4.8a1.2 1.2 0 0 1 1.82-1.03l11.2 6.72a1.2 1.2 0 0 1 0 2.06l-11.2 6.72A1.2 1.2 0 0 1 7.5 18.24V4.8z"
+        />
       </symbol>
       <symbol id="i-pause" viewBox="0 0 24 24">
         <rect class="ic-fill" x="6" y="4.5" width="4.2" height="15" rx="1.4" />
         <rect class="ic-fill" x="13.8" y="4.5" width="4.2" height="15" rx="1.4" />
       </symbol>
-      <symbol id="i-volume" viewBox="0 0 24 24">
-        <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
-      </symbol>
-      <symbol id="i-mute" viewBox="0 0 24 24">
-        <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
-      </symbol>
       <symbol id="i-heart" viewBox="0 0 24 24">
-        <path d="M12 20.4s-7.5-4.7-9.6-9.1C.7 7.8 2.9 4 6.7 4c2.2 0 4 1.2 5.3 2.9C13.3 5.2 15.1 4 17.3 4c3.8 0 6 3.8 4.3 7.3-2.1 4.4-9.6 9.1-9.6 9.1z" />
+        <path
+          d="M12 20.4s-7.5-4.7-9.6-9.1C.7 7.8 2.9 4 6.7 4c2.2 0 4 1.2 5.3 2.9C13.3 5.2 15.1 4 17.3 4c3.8 0 6 3.8 4.3 7.3-2.1 4.4-9.6 9.1-9.6 9.1z"
+        />
       </symbol>
       <symbol id="i-heart-fill" viewBox="0 0 24 24">
-        <path class="ic-fill" d="M12 21.1s-7.9-4.9-10-9.6C.3 7.8 2.7 3.8 6.8 3.8c2.2 0 4 1.2 5.2 2.9 1.2-1.7 3-2.9 5.2-2.9 4.1 0 6.5 4 4.8 7.7-2.1 4.7-10 9.6-10 9.6z" />
+        <path
+          class="ic-fill"
+          d="M12 21.1s-7.9-4.9-10-9.6C.3 7.8 2.7 3.8 6.8 3.8c2.2 0 4 1.2 5.2 2.9 1.2-1.7 3-2.9 5.2-2.9 4.1 0 6.5 4 4.8 7.7-2.1 4.7-10 9.6-10 9.6z"
+        />
       </symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24">
         <path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z" />
@@ -163,8 +169,12 @@
         <path d="M18 15l-6-6-6 6" />
       </symbol>
       <symbol id="i-shield" viewBox="0 0 24 24">
-        <path d="M12 3l7.5 3.2v5.4c0 4.8-3.2 8.8-7.5 10.4-4.3-1.6-7.5-5.6-7.5-10.4V6.2L12 3z" />
-        <path d="M12 14.8s-3.1-2-3.9-3.8c-.6-1.3.2-2.8 1.6-2.8.9 0 1.7.5 2.3 1.2.6-.7 1.4-1.2 2.3-1.2 1.4 0 2.2 1.5 1.6 2.8-.8 1.8-3.9 3.8-3.9 3.8z" />
+        <path
+          d="M12 3l7.5 3.2v5.4c0 4.8-3.2 8.8-7.5 10.4-4.3-1.6-7.5-5.6-7.5-10.4V6.2L12 3z"
+        />
+        <path
+          d="M12 14.8s-3.1-2-3.9-3.8c-.6-1.3.2-2.8 1.6-2.8.9 0 1.7.5 2.3 1.2.6-.7 1.4-1.2 2.3-1.2 1.4 0 2.2 1.5 1.6 2.8-.8 1.8-3.9 3.8-3.9 3.8z"
+        />
       </symbol>
       <symbol id="i-smile" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9" />
@@ -179,13 +189,21 @@
       </symbol>
       <symbol id="i-gift" viewBox="0 0 24 24">
         <rect x="3" y="8" width="18" height="4" rx="1" />
-        <path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+        <path
+          d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"
+        />
       </symbol>
-      <symbol id="i-grid" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M8 6V4h8v2M6 6l1 14a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20l1-14" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
       </symbol>
       <symbol id="i-zoom-in" viewBox="0 0 24 24">
         <circle cx="11" cy="11" r="7" />
@@ -205,12 +223,13 @@
     <!-- Reading progress hairline -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- Ambient golden-hour atmosphere -->
+    <!-- Ambient golden-hour washes + 60fps interactive bokeh & silk petals canvas -->
     <div class="ambient-canvas" aria-hidden="true">
       <div class="ambient-orb ambient-orb-1"></div>
       <div class="ambient-orb ambient-orb-2"></div>
       <div class="ambient-orb ambient-orb-3"></div>
     </div>
+    <canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
 
     <!-- Precision rose-gold desktop cursor -->
     <div class="cursor-dot" aria-hidden="true"></div>
@@ -227,10 +246,10 @@
           </a>
 
           <div class="nav-links">
+            <a href="#gifts">Gift Vault</a>
+            <a href="#gallery">Collection</a>
             <a href="#memories">Story</a>
             <a href="#numbers">Numbers</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#love-letter">Love Letter</a>
             <a href="#promises">Promises</a>
             <a href="#notes">Notes</a>
           </div>
@@ -267,109 +286,181 @@
     <!-- Mobile Navigation Sheet -->
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
       <nav class="mobile-nav-sheet" aria-label="Mobile navigation">
-        <a href="#memories">Our Memory Lane <span class="m-num">I</span></a>
-        <a href="#numbers">Us, By the Numbers <span class="m-num">II</span></a>
-        <a href="#lock">Our Love Lock <span class="m-num">III</span></a>
-        <a href="#gallery">Memories Gallery <span class="m-num">IV</span></a>
-        <a href="#love-letter">To My Love <span class="m-num">V</span></a>
-        <a href="#promises">My Promises <span class="m-num">VI</span></a>
-        <a href="#notes">Little Love Notes <span class="m-num">VII</span></a>
+        <a href="#gifts">Anniversary Gift Vault <span class="m-num">I</span></a>
+        <a href="#gallery">Collector's Archive <span class="m-num">II</span></a>
+        <a href="#memories">Our Memory Lane <span class="m-num">III</span></a>
+        <a href="#numbers">Us, By the Numbers <span class="m-num">IV</span></a>
+        <a href="#promises">My Promises <span class="m-num">V</span></a>
+        <a href="#notes">Little Love Notes <span class="m-num">VI</span></a>
       </nav>
     </div>
 
-    <!-- Hero -->
+    <!-- Hero: Collector's Edition Spread + Interactive Draggable Polaroid Deck -->
     <header class="hero" id="top">
-      <div class="hearts-bg" id="heartsContainer" aria-hidden="true"></div>
-
-      <!-- Flanking Archival Keepsake Prints (desktop only, subtle scroll parallax) -->
-      <figure
-        class="hero-keepsake hero-keepsake-left"
-        id="heroPrintLeft"
-        data-open-album="galleryTrigger3"
-        data-cursor="Open"
-        role="button"
-        tabindex="0"
-        aria-label="Open Close Together photo album"
-      >
-        <img src="thumbs/lv1.avif" alt="Warm moment together" decoding="async" />
-        <figcaption>always home</figcaption>
-      </figure>
-
-      <figure
-        class="hero-keepsake hero-keepsake-right"
-        id="heroPrintRight"
-        data-open-album="galleryTrigger4"
-        data-cursor="Open"
-        role="button"
-        tabindex="0"
-        aria-label="Open Photobooth Strips album"
-      >
-        <img src="thumbs/pb1.avif" alt="Photobooth memories together" decoding="async" />
-        <figcaption>nov 02 · us</figcaption>
-      </figure>
-
       <div class="container">
-        <div class="hero-inner">
-          <div class="hero-kicker">November 2, 2023 &mdash; Forever</div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker">Collector's Edition &middot; Nov 2, 2023 &mdash; Forever</div>
 
-          <h1>Our <em>Beautiful</em> Journey</h1>
+            <h1>Our <em>Beautiful</em> Journey</h1>
 
-          <p class="subtitle">Celebrating our love since November 2, 2023</p>
+            <p class="subtitle">
+              An heirloom collection of anniversary gifts, treasured photographs, little films, and
+              letters since November 2, 2023.
+            </p>
 
-          <div class="countdown-panel">
-            <div class="countdown" role="group" aria-label="Time together">
-              <div class="countdown-item">
-                <span class="countdown-number" id="years">&ndash;</span>
-                <span class="countdown-label">Years</span>
+            <div class="countdown-panel">
+              <div class="countdown" role="group" aria-label="Time together">
+                <div class="countdown-item">
+                  <span class="countdown-number" id="years">&ndash;</span>
+                  <span class="countdown-label">Years</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-number" id="months">&ndash;</span>
+                  <span class="countdown-label">Months</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-number" id="days">&ndash;</span>
+                  <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-number" id="hours">&ndash;</span>
+                  <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-number" id="minutes">&ndash;</span>
+                  <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-number" id="seconds">&ndash;</span>
+                  <span class="countdown-label">Seconds</span>
+                </div>
               </div>
-              <div class="countdown-item">
-                <span class="countdown-number" id="months">&ndash;</span>
-                <span class="countdown-label">Months</span>
-              </div>
-              <div class="countdown-item">
-                <span class="countdown-number" id="days">&ndash;</span>
-                <span class="countdown-label">Days</span>
-              </div>
-              <div class="countdown-item">
-                <span class="countdown-number" id="hours">&ndash;</span>
-                <span class="countdown-label">Hours</span>
-              </div>
-              <div class="countdown-item">
-                <span class="countdown-number" id="minutes">&ndash;</span>
-                <span class="countdown-label">Minutes</span>
-              </div>
-              <div class="countdown-item">
-                <span class="countdown-number" id="seconds">&ndash;</span>
-                <span class="countdown-label">Seconds</span>
+
+              <div class="countdown-meta">
+                <p class="countdown-sub" id="countdownSub">Counting every second together</p>
+                <div class="year-orbit" aria-hidden="true">
+                  <div class="year-orbit-fill" id="yearOrbitFill"></div>
+                </div>
               </div>
             </div>
 
-            <div class="countdown-meta">
-              <p class="countdown-sub" id="countdownSub">Counting every second together</p>
-              <div class="year-orbit" aria-hidden="true">
-                <div class="year-orbit-fill" id="yearOrbitFill"></div>
-              </div>
+            <div class="hero-actions">
+              <a href="#gifts" class="btn-primary magnetic">
+                Open the gift vault
+                <svg aria-hidden="true" focusable="false" class="ic">
+                  <use href="#i-arrow-right" />
+                </svg>
+              </a>
+              <a href="#gallery" class="btn-ghost magnetic">Explore collection (36)</a>
+              <button type="button" class="btn-ghost magnetic" id="heroPlayBtn">
+                <svg aria-hidden="true" focusable="false" class="ic">
+                  <use href="#i-play" />
+                </svg>
+                <span id="heroPlayLabel">Play our song</span>
+              </button>
             </div>
           </div>
 
-          <div class="hero-actions">
-            <a href="#memories" class="btn-primary">
-              Relive our story
-              <svg aria-hidden="true" focusable="false" class="ic">
-                <use href="#i-arrow-right" />
-              </svg>
-            </a>
-            <button type="button" class="btn-ghost" id="heroPlayBtn">
-              <svg aria-hidden="true" focusable="false" class="ic">
-                <use href="#i-play" />
-              </svg>
-              <span id="heroPlayLabel">Play our song</span>
-            </button>
+          <!-- Draggable / Flickable 3D Keepsake Polaroid Deck -->
+          <div class="hero-deck-col">
+            <div
+              class="polaroid-deck"
+              id="polaroidDeck"
+              role="region"
+              aria-label="Interactive keepsake photo deck — drag or tap to shuffle"
+              data-cursor="Drag"
+            >
+              <figure class="polaroid-card" data-pos="0" data-crop="center" data-src="lv1.avif" data-album="Close Together">
+                <div class="polaroid-photo-wrap">
+                  <img src="thumbs/lv1.avif" alt="Always home together" decoding="async" />
+                </div>
+                <figcaption class="polaroid-foot">
+                  <span class="polaroid-caption">always home</span>
+                  <span class="polaroid-tag">01 / 05</span>
+                </figcaption>
+              </figure>
+
+              <figure class="polaroid-card" data-pos="1" data-src="kw1.avif" data-album="Sweetest Moments">
+                <div class="polaroid-photo-wrap">
+                  <img src="thumbs/kw1.avif" alt="My favorite smile" decoding="async" />
+                </div>
+                <figcaption class="polaroid-foot">
+                  <span class="polaroid-caption">my favorite smile</span>
+                  <span class="polaroid-tag">02 / 05</span>
+                </figcaption>
+              </figure>
+
+              <figure class="polaroid-card" data-pos="2" data-crop="center" data-src="pb1.avif" data-album="Photobooth Strips">
+                <div class="polaroid-photo-wrap">
+                  <img src="thumbs/pb1.avif" alt="Photobooth memories" decoding="async" />
+                </div>
+                <figcaption class="polaroid-foot">
+                  <span class="polaroid-caption">photobooth giggles</span>
+                  <span class="polaroid-tag">03 / 05</span>
+                </figcaption>
+              </figure>
+
+              <figure class="polaroid-card" data-pos="3" data-src="mr1.avif" data-album="Mirror Reflections">
+                <div class="polaroid-photo-wrap">
+                  <img src="thumbs/mr1.avif" alt="Mirror reflection together" decoding="async" />
+                </div>
+                <figcaption class="polaroid-foot">
+                  <span class="polaroid-caption">caught in the mirror</span>
+                  <span class="polaroid-tag">04 / 05</span>
+                </figcaption>
+              </figure>
+
+              <figure class="polaroid-card" data-pos="4" data-crop="center" data-src="fn1.avif" data-album="Pure Joy & Laughs">
+                <div class="polaroid-photo-wrap">
+                  <img src="thumbs/fn1.avif" alt="Pure joy together" decoding="async" />
+                </div>
+                <figcaption class="polaroid-foot">
+                  <span class="polaroid-caption">golden days</span>
+                  <span class="polaroid-tag">05 / 05</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="deck-controls">
+              <button
+                type="button"
+                class="deck-btn"
+                id="deckPrevBtn"
+                aria-label="Previous keepsake print"
+              >
+                <svg aria-hidden="true" focusable="false" class="ic">
+                  <use href="#i-chevron-left" />
+                </svg>
+              </button>
+              <span class="deck-status" id="deckStatus">Drag or tap print &middot; 1 / 5</span>
+              <button
+                type="button"
+                class="deck-btn"
+                id="deckNextBtn"
+                aria-label="Next keepsake print"
+              >
+                <svg aria-hidden="true" focusable="false" class="ic">
+                  <use href="#i-chevron-right" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="deck-btn"
+                id="deckExpandBtn"
+                aria-label="Open current print fullscreen"
+                title="View fullscreen"
+              >
+                <svg aria-hidden="true" focusable="false" class="ic">
+                  <use href="#i-expand" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <a href="#memories" class="scroll-cue" aria-label="Scroll down to Our Memory Lane">
+      <a href="#gifts" class="scroll-cue" aria-label="Scroll down to Anniversary Gift Vault">
         <span>Scroll</span>
         <span class="scroll-cue-line" aria-hidden="true"></span>
       </a>
@@ -378,23 +469,700 @@
     <main id="main">
       <div class="section-divider" aria-hidden="true"></div>
 
-      <!-- CHAPTER I — OUR MEMORY LANE -->
-      <section id="memories">
+      <!-- CHAPTER I — THE ANNIVERSARY GIFT VAULT (4 Unwrappable Interactive Gifts) -->
+      <section id="gifts">
         <div class="container">
           <div class="section-header">
             <span class="section-chapter">Chapter I</span>
+            <h2 class="section-title">The <em>Anniversary</em> Gift Vault</h2>
+            <p class="section-lead">
+              Four handcrafted keepsake gifts kept inside our private vault &mdash; spin our record,
+              unlock our engraved padlock, break the crimson wax seal, or draw a memory from our
+              jar.
+            </p>
+          </div>
+
+          <div class="vault-tabs" role="tablist" aria-label="Anniversary gifts">
+            <button
+              type="button"
+              class="vault-tab active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="giftPanelVinyl"
+              data-vault="vinyl"
+            >
+              <span class="vt-num">I</span> Keepsake Vinyl
+            </button>
+            <button
+              type="button"
+              class="vault-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="giftPanelLock"
+              data-vault="lock"
+            >
+              <span class="vt-num">II</span> Engraved Lock
+            </button>
+            <button
+              type="button"
+              class="vault-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="giftPanelLetter"
+              data-vault="letter"
+            >
+              <span class="vt-num">III</span> Wax-Sealed Letter
+            </button>
+            <button
+              type="button"
+              class="vault-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="giftPanelJar"
+              data-vault="jar"
+            >
+              <span class="vt-num">IV</span> Keepsake Jar
+            </button>
+          </div>
+
+          <div class="vault-stage">
+            <!-- GIFT I: KEEPSAKE VINYL RECORD TURNTABLE -->
+            <div class="vault-panel active" id="giftPanelVinyl" role="tabpanel">
+              <div class="vinyl-cabinet" id="vinylCabinet">
+                <div class="vinyl-deck-wrap">
+                  <div class="vinyl-platter" id="vinylPlatter">
+                    <div class="vinyl-label">
+                      <span class="vinyl-label-side">Side A &middot; 33 RPM</span>
+                      <span class="vinyl-label-title">November the 2nd</span>
+                    </div>
+                    <div class="vinyl-spindle"></div>
+                  </div>
+                  <!-- Pivoting Metallic Tonearm -->
+                  <svg class="vinyl-tonearm" viewBox="0 0 82 146" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="armMetal" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f7e3c6" />
+                        <stop offset="50%" stop-color="#c69862" />
+                        <stop offset="100%" stop-color="#7c562c" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="62" cy="20" r="14" fill="url(#armMetal)" />
+                    <circle cx="62" cy="20" r="5" fill="#2c2220" />
+                    <path
+                      d="M62 20 L54 92 L34 124"
+                      fill="none"
+                      stroke="url(#armMetal)"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <rect
+                      x="22"
+                      y="118"
+                      width="16"
+                      height="22"
+                      rx="3"
+                      transform="rotate(28 30 129)"
+                      fill="#2b2120"
+                      stroke="#e8c89c"
+                      stroke-width="1.2"
+                    />
+                  </svg>
+                </div>
+
+                <div class="vinyl-info">
+                  <p class="vinyl-eyebrow">Gift I &middot; Collector's Pressing</p>
+                  <h3>November the 2nd</h3>
+                  <p class="vinyl-artist">Adhitya Sofyan</p>
+                  <p class="vinyl-note">
+                    Our signature melody &mdash; drop the needle whenever you want the room to feel
+                    like that golden afternoon at GBK Urban Forest.
+                  </p>
+
+                  <div class="vinyl-wave" aria-hidden="true">
+                    <i style="--peak: 0.48; animation-delay: -0.1s"></i>
+                    <i style="--peak: 0.92; animation-delay: -0.35s"></i>
+                    <i style="--peak: 0.64; animation-delay: -0.6s"></i>
+                    <i style="--peak: 1; animation-delay: -0.2s"></i>
+                    <i style="--peak: 0.72; animation-delay: -0.45s"></i>
+                    <i style="--peak: 0.88; animation-delay: -0.7s"></i>
+                    <i style="--peak: 0.56; animation-delay: -0.15s"></i>
+                    <i style="--peak: 0.96; animation-delay: -0.5s"></i>
+                    <i style="--peak: 0.68; animation-delay: -0.3s"></i>
+                    <i style="--peak: 0.82; animation-delay: -0.65s"></i>
+                    <i style="--peak: 0.52; animation-delay: -0.25s"></i>
+                    <i style="--peak: 0.9; animation-delay: -0.55s"></i>
+                  </div>
+
+                  <div class="vinyl-scrub-row">
+                    <input
+                      type="range"
+                      class="vinyl-scrub"
+                      id="vinylScrub"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      value="0"
+                      aria-label="Seek vinyl playback position"
+                    />
+                    <span class="vinyl-time" id="vinylTime">0:00 / 2:00</span>
+                  </div>
+
+                  <div class="vinyl-actions">
+                    <button type="button" class="btn-primary magnetic" id="vinylPlayBtn">
+                      <svg aria-hidden="true" focusable="false" class="ic">
+                        <use href="#i-play" />
+                      </svg>
+                      <span id="vinylPlayLabel">Drop the needle</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GIFT II: ENGRAVED ROSE-GOLD LOVE LOCK -->
+            <div class="vault-panel" id="giftPanelLock" role="tabpanel">
+              <div class="love-lock-stage" id="lock">
+                <div class="love-lock-wrap">
+                  <div class="lock-aura" aria-hidden="true"></div>
+                  <button
+                    type="button"
+                    class="love-lock"
+                    id="loveLock"
+                    aria-pressed="false"
+                    aria-controls="lockMessagePanel"
+                    aria-label="Unlock our love lock to reveal the vow"
+                    data-cursor="Unlock"
+                  >
+                    <svg class="lock-key-svg" viewBox="0 0 72 34" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="keyGold" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#f3d8a8" />
+                          <stop offset="50%" stop-color="#c99450" />
+                          <stop offset="100%" stop-color="#8b5e2d" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="15" cy="17" r="11" fill="none" stroke="url(#keyGold)" stroke-width="4" />
+                      <circle cx="15" cy="17" r="4.5" fill="none" stroke="url(#keyGold)" stroke-width="2" />
+                      <path
+                        d="M26 17h40M52 17v8M60 17v10"
+                        stroke="url(#keyGold)"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+
+                    <svg class="love-lock-svg" viewBox="0 0 170 196" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="shackleGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#f7dfc0" />
+                          <stop offset="45%" stop-color="#cfa068" />
+                          <stop offset="100%" stop-color="#8e6036" />
+                        </linearGradient>
+                        <linearGradient id="bodyGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+                          <stop offset="0%" stop-color="#ee889f" />
+                          <stop offset="48%" stop-color="#d44d6d" />
+                          <stop offset="100%" stop-color="#8f2440" />
+                        </linearGradient>
+                        <linearGradient id="bodyRim" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#ffd5df" stop-opacity="0.7" />
+                          <stop offset="100%" stop-color="#6b152d" stop-opacity="0.5" />
+                        </linearGradient>
+                        <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+                          <stop offset="55%" stop-color="#ffffff" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+
+                      <g class="lock-shackle-group">
+                        <path
+                          d="M52 84 V54 C52 28 118 28 118 54 V84"
+                          fill="none"
+                          stroke="url(#shackleGrad)"
+                          stroke-width="14"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M52 82 V54 C52 33 118 33 118 54 V82"
+                          fill="none"
+                          stroke="#fff7ea"
+                          stroke-opacity="0.32"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                        />
+                      </g>
+
+                      <rect
+                        x="22"
+                        y="74"
+                        width="126"
+                        height="104"
+                        rx="24"
+                        fill="url(#bodyGrad)"
+                        stroke="url(#bodyRim)"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M46 76 H124 C138 76 146 84 146 98 V112 C110 100 62 110 24 130 V98 C24 84 32 76 46 76 Z"
+                        fill="url(#sheenGrad)"
+                      />
+                      <rect
+                        x="32"
+                        y="84"
+                        width="106"
+                        height="84"
+                        rx="16"
+                        fill="none"
+                        stroke="#ffe5c2"
+                        stroke-opacity="0.32"
+                        stroke-width="1.2"
+                      />
+                      <text
+                        x="85"
+                        y="102"
+                        text-anchor="middle"
+                        fill="#ffebd1"
+                        fill-opacity="0.88"
+                        font-family="'Plus Jakarta Sans', sans-serif"
+                        font-size="9.5"
+                        font-weight="600"
+                        letter-spacing="2.4"
+                      >
+                        02 · 11 · 23
+                      </text>
+                      <g class="lock-heart-pulse">
+                        <path
+                          d="M85 144 s-14.5-9-18.4-17.6 c-3.2-6.8 1.2-14 8.2-14 c4.2 0 7.5 2.2 10.2 5.4 c2.7-3.2 6-5.4 10.2-5.4 c7 0 11.4 7.2 8.2 14 C99.5 135 85 144 85 144 Z"
+                          fill="#fff6ef"
+                          fill-opacity="0.92"
+                        />
+                        <circle cx="85" cy="126.5" r="3.4" fill="#9c2946" />
+                        <path d="M83.4 128.5 h3.2 l1 7 h-5.2 Z" fill="#9c2946" />
+                      </g>
+                      <text
+                        x="85"
+                        y="161"
+                        text-anchor="middle"
+                        fill="#ffe5d2"
+                        fill-opacity="0.72"
+                        font-family="'Cormorant Garamond', Georgia, serif"
+                        font-style="italic"
+                        font-size="11.5"
+                        letter-spacing="1.2"
+                      >
+                        forever yours
+                      </text>
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="lock-hint" id="lockHint">Tap the lock to unlock our promise</p>
+
+                <div class="lock-message-collapse" id="lockMessagePanel">
+                  <div class="lock-message-inner">
+                    <div class="lock-message">
+                      <p>
+                        Our love is eternal, just like this lock. No matter what challenges come our
+                        way, our bond remains unbreakable. I promise to cherish and protect our love
+                        forever.
+                      </p>
+                      <p class="lock-reclose">Click the lock again to close</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GIFT III: WAX-SEALED HEIRLOOM LOVE LETTER -->
+            <div class="vault-panel" id="giftPanelLetter" role="tabpanel">
+              <div class="letter-stage" id="letterStage">
+                <div class="letter-envelope" id="letterEnvelope" data-cursor="Unseal">
+                  <svg
+                    class="envelope-flap-lines"
+                    viewBox="0 0 800 140"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M0 0 L400 132 L800 0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-opacity="0.18"
+                      stroke-width="1"
+                    />
+                  </svg>
+
+                  <p class="envelope-to">Gift III &middot; Sealed with Love</p>
+                  <p class="envelope-recipient">For My Dearest Chippy</p>
+                  <p class="envelope-note">From your Machip, with everything I am</p>
+
+                  <button
+                    type="button"
+                    class="wax-seal-btn"
+                    id="waxSealBtn"
+                    aria-label="Break the wax seal to open and read the love letter"
+                  >
+                    <span class="wax-seal-monogram" aria-hidden="true">N2</span>
+                  </button>
+
+                  <p class="wax-seal-hint">Tap the wax seal to open</p>
+                </div>
+
+                <article class="love-letter" id="loveLetterSheet" aria-label="Love letter to Chippy">
+                  <div class="letter-top-bar">
+                    <span class="letter-dateline">November the 2nd &middot; Jakarta &amp; Bogor</span>
+                    <button type="button" class="letter-refold" id="letterRefoldBtn">
+                      Seal letter
+                    </button>
+                  </div>
+
+                  <div class="letter-content">
+                    <p class="typewriter-text" id="typewriterGreeting">My Dearest Chippy,</p>
+
+                    <p class="letter-opening">
+                      Do you remember how the sunlight filtered through the trees at GBK that first
+                      afternoon? I do. I remember thinking how your laughter sounded like my new
+                      favorite song, and how your eyes held galaxies I wanted to explore forever.
+                      That day, November 2nd, 2023, wasn't just a date - it was the day my soul
+                      recognized its home.
+                    </p>
+
+                    <p>
+                      My love, these <span data-years>two</span> years with you have been the most
+                      beautiful education in what love truly means. You've taught me that love isn't
+                      always grand gestures - sometimes it's in the way you waited patiently while I
+                      struggled to find my path, or how your eyes still light up when you see me
+                      even after all this time. It's in the ruined film rolls that became our
+                      favorite story, and the rainy days at Bogor that felt like blessings because
+                      we were together.
+                    </p>
+
+                    <p>
+                      I've fallen in love with you in so many ways - in the quiet moments at Jiwan
+                      Cafe where our souls spoke without words, in the way you hold my hand during
+                      movies like it's the most natural thing in the world, and in the strength you
+                      showed while chasing your dreams abroad. Each version of you I discover
+                      becomes more precious than the last.
+                    </p>
+
+                    <p>
+                      When I think about our journey - the passionate fire of our first year that
+                      tempered into the steady flame of our second - I'm overwhelmed with gratitude.
+                      Thank you for choosing us even when it was hard. Thank you for seeing the man
+                      I could become and loving the man I am. Thank you for being my safe harbor
+                      during storms of uncertainty and my brightest celebration in moments of joy.
+                    </p>
+
+                    <p>
+                      You are my greatest adventure, my most beautiful surprise, and my heart's
+                      truest companion. The distance we've endured only proved what I've always
+                      known - our connection transcends time and space. You're the first thought
+                      that greets me each morning and the sweet dream that visits me each night.
+                    </p>
+
+                    <p>
+                      As we celebrate <span data-years>two</span> years of us, I want you to know
+                      that my love for you has deepened in ways I never thought possible. It's grown
+                      roots that no storm can shake, and wings that help us soar through every
+                      challenge. I love you not only for who you are, but for who I become when I'm
+                      with you.
+                    </p>
+
+                    <p>Forever yours, in this lifetime and every other,</p>
+                  </div>
+
+                  <div class="signature">
+                    <p>With all that I am,</p>
+                    <p>And all that I hope to be,</p>
+                    <p class="sig-name">Your Machip</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- GIFT IV: INTERACTIVE KEEPSAKE MEMORY JAR + PERSONAL NOTE VAULT -->
+            <div class="vault-panel" id="giftPanelJar" role="tabpanel">
+              <div class="jar-cabinet">
+                <div class="jar-card-stage">
+                  <article class="jar-note-card" id="jarNoteCard">
+                    <div class="jar-note-head">
+                      <span class="jar-note-tag" id="jarNoteTag">Keepsake 01 / 12 &middot; Memory</span>
+                      <div class="jar-note-actions">
+                        <button
+                          type="button"
+                          class="jar-mini-btn"
+                          id="jarFavBtn"
+                          aria-label="Favorite this keepsake note"
+                          title="Save to favorites"
+                        >
+                          <svg aria-hidden="true" focusable="false" class="ic">
+                            <use href="#i-heart" />
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          class="jar-mini-btn"
+                          id="jarDeleteBtn"
+                          aria-label="Delete custom keepsake note"
+                          title="Remove custom note"
+                          hidden
+                        >
+                          <svg aria-hidden="true" focusable="false" class="ic">
+                            <use href="#i-trash" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <h3 class="jar-note-title" id="jarNoteTitle">Sunset Beneath GBK Trees</h3>
+                    <p class="jar-note-body" id="jarNoteBody">
+                      The quiet magic of that golden afternoon on November 2nd — when your laughter
+                      became my new favorite song and my heart finally recognized its home.
+                    </p>
+                  </article>
+                </div>
+
+                <div class="jar-controls">
+                  <button type="button" class="btn-primary magnetic" id="jarDrawBtn">
+                    <svg aria-hidden="true" focusable="false" class="ic">
+                      <use href="#i-shuffle" />
+                    </svg>
+                    Draw a keepsake card
+                  </button>
+                  <button type="button" class="btn-ghost" id="jarComposeToggle">
+                    <svg aria-hidden="true" focusable="false" class="ic">
+                      <use href="#i-plus" />
+                    </svg>
+                    Tuck in a new note
+                  </button>
+                </div>
+
+                <form class="jar-composer" id="jarComposer" hidden>
+                  <div class="jar-composer-grid">
+                    <input
+                      type="text"
+                      class="jar-input"
+                      id="jarTitleInput"
+                      maxlength="70"
+                      placeholder="Give your keepsake a title (e.g., Next Year's Wish)"
+                      required
+                    />
+                    <textarea
+                      class="jar-textarea"
+                      id="jarBodyInput"
+                      maxlength="360"
+                      placeholder="Write a memory, thank-you, or wish to tuck inside our jar..."
+                      required
+                    ></textarea>
+                    <div class="jar-composer-foot">
+                      <span class="jar-saved-hint">Saved privately in this browser's keepsake jar</span>
+                      <button type="submit" class="btn-primary">Tuck into jar</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- CHAPTER II — THE COLLECTOR'S ARCHIVE (6 Albums w/ Hover Fan-Peek + All-36 Exhibition Wall) -->
+      <section id="gallery">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-chapter">Chapter II</span>
+            <h2 class="section-title">The <em>Collector's</em> Archive</h2>
+            <p class="section-lead">
+              Six curated albums and 36 cherished photographs &amp; little films &mdash; hover an
+              album to fan out its prints, switch to the full exhibition wall, or favorite your
+              most-loved frames.
+            </p>
+          </div>
+
+          <div class="archive-bar">
+            <div class="view-switcher" role="tablist" aria-label="Collection view mode">
+              <button
+                type="button"
+                class="view-switch-btn active"
+                role="tab"
+                aria-selected="true"
+                data-view="albums"
+              >
+                Curated Albums (6)
+              </button>
+              <button
+                type="button"
+                class="view-switch-btn"
+                role="tab"
+                aria-selected="false"
+                data-view="wall"
+              >
+                All Memories (36)
+              </button>
+            </div>
+
+            <div class="archive-actions">
+              <button type="button" class="btn-ghost" id="viewFavoritesBtn">
+                <svg aria-hidden="true" focusable="false" class="ic">
+                  <use href="#i-heart" />
+                </svg>
+                <span id="favCountLabel">Favorites (0)</span>
+              </button>
+              <button type="button" class="btn-primary magnetic" id="startSlideshowBtn">
+                <svg aria-hidden="true" focusable="false" class="ic">
+                  <use href="#i-play" />
+                </svg>
+                Cinema slideshow
+              </button>
+            </div>
+          </div>
+
+          <!-- View A: 6 Curated Albums with Fan-Out Backing Prints -->
+          <div class="gallery-grid" id="albumsView">
+            <article
+              class="gallery-item"
+              id="galleryTrigger"
+              data-album-title="Sweetest Moments"
+              data-cursor="Open"
+            >
+              <div class="gallery-cover-frame">
+                <div class="tile-caption">
+                  <div>
+                    <span class="tile-index">Album 01</span>
+                    <h3 class="tile-title">Sweetest Moments</h3>
+                  </div>
+                  <span class="tile-count">6 photos</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="gallery-item"
+              id="galleryTrigger2"
+              data-album-title="Mirror Reflections"
+              data-cursor="Open"
+            >
+              <div class="gallery-cover-frame">
+                <div class="tile-caption">
+                  <div>
+                    <span class="tile-index">Album 02</span>
+                    <h3 class="tile-title">Mirror Reflections</h3>
+                  </div>
+                  <span class="tile-count">6 photos</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="gallery-item"
+              id="galleryTrigger3"
+              data-album-title="Close Together"
+              data-crop="center"
+              data-cursor="Open"
+            >
+              <div class="gallery-cover-frame">
+                <div class="tile-caption">
+                  <div>
+                    <span class="tile-index">Album 03</span>
+                    <h3 class="tile-title">Close Together</h3>
+                  </div>
+                  <span class="tile-count">6 photos</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="gallery-item"
+              id="galleryTrigger4"
+              data-album-title="Photobooth Strips"
+              data-crop="center"
+              data-cursor="Open"
+            >
+              <div class="gallery-cover-frame">
+                <div class="tile-caption">
+                  <div>
+                    <span class="tile-index">Album 04</span>
+                    <h3 class="tile-title">Photobooth Strips</h3>
+                  </div>
+                  <span class="tile-count">6 photos</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="gallery-item"
+              id="galleryTrigger5"
+              data-album-title="Moving Memories"
+              data-cursor="Watch"
+            >
+              <div class="gallery-cover-frame">
+                <span class="tile-badge" aria-hidden="true">
+                  <svg class="ic"><use href="#i-play" /></svg>
+                  6 Films
+                </span>
+                <div class="tile-caption">
+                  <div>
+                    <span class="tile-index">Album 05</span>
+                    <h3 class="tile-title">Moving Memories</h3>
+                  </div>
+                  <span class="tile-count">6 videos</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="gallery-item"
+              id="galleryTrigger6"
+              data-album-title="Pure Joy & Laughs"
+              data-crop="center"
+              data-cursor="Open"
+            >
+              <div class="gallery-cover-frame">
+                <div class="tile-caption">
+                  <div>
+                    <span class="tile-index">Album 06</span>
+                    <h3 class="tile-title">Pure Joy &amp; Laughs</h3>
+                  </div>
+                  <span class="tile-count">6 photos</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- View B: Inline Filterable 36-Item Exhibition Wall -->
+          <div class="exhibition-wrap" id="exhibitionView">
+            <div class="exhibition-filters" id="exhibitionFilters" role="tablist" aria-label="Filter collection"></div>
+            <div class="exhibition-grid" id="exhibitionGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- CHAPTER III — OUR MEMORY LANE (Illustrated Editorial Story Atlas) -->
+      <section id="memories">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-chapter">Chapter III</span>
             <h2 class="section-title">Our <em>Memory</em> Lane</h2>
             <p class="section-lead">
-              Every chapter that brought us here &mdash; tap any milestone to read the full story.
+              Nine defining chapters that brought us here &mdash; tap any milestone to open the full
+              story reader.
             </p>
           </div>
 
           <div class="memory-lane" id="memoryLane">
             <div class="memory-item">
               <article class="memory-content" data-memory="first-date" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">November 2, 2023</span>
-                  <span class="memory-place">GBK Urban Forest</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/lv1.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">November 2, 2023</span>
+                    <span class="memory-place">GBK Urban Forest</span>
+                  </div>
                 </div>
                 <h3>The Beginning of Our Love Story</h3>
                 <p>
@@ -412,9 +1180,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="my-birthday" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">December 5, 2023</span>
-                  <span class="memory-place">Jakarta Aquarium</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/fn1.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">December 5, 2023</span>
+                    <span class="memory-place">Jakarta Aquarium</span>
+                  </div>
                 </div>
                 <h3>My Birthday at the Aquarium</h3>
                 <p>
@@ -432,9 +1205,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="our-cafe-spot" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">February 7, 2024</span>
-                  <span class="memory-place">Jiwan Cafe, Bogor</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/kw1.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">February 7, 2024</span>
+                    <span class="memory-place">Jiwan Cafe, Bogor</span>
+                  </div>
                 </div>
                 <h3>Our First Cafe Sanctuary</h3>
                 <p>
@@ -452,9 +1230,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="your-birthday" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">July 28, 2024</span>
-                  <span class="memory-place">Bogor Botanical Gardens</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/lv5.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">July 28, 2024</span>
+                    <span class="memory-place">Bogor Botanical Gardens</span>
+                  </div>
                 </div>
                 <h3>Your First Birthday Celebration</h3>
                 <p>
@@ -472,9 +1255,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="our-graduation" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">September 19, 2024</span>
-                  <span class="memory-place">Two Families United</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/lv2.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">September 19, 2024</span>
+                    <span class="memory-place">Two Families United</span>
+                  </div>
                 </div>
                 <h3>Graduation Day &amp; Family Meetings</h3>
                 <p>
@@ -492,9 +1280,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="one-year" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">November 2, 2024</span>
-                  <span class="memory-place">366 Days</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/pb1.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">November 2, 2024</span>
+                    <span class="memory-place">366 Days</span>
+                  </div>
                 </div>
                 <h3>One Year Anniversary</h3>
                 <p>
@@ -512,9 +1305,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="second-year" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">Throughout 2025</span>
-                  <span class="memory-place">Across Distance</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/mr1.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">Throughout 2025</span>
+                    <span class="memory-place">Across Distance</span>
+                  </div>
                 </div>
                 <h3>Growing Through Distance</h3>
                 <p>
@@ -533,9 +1331,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="today" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">November 2, 2025</span>
-                  <span class="memory-place">731 Days</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/lv4.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">November 2, 2025</span>
+                    <span class="memory-place">731 Days</span>
+                  </div>
                 </div>
                 <h3>Two Years of Growing Together</h3>
                 <p>
@@ -553,9 +1356,14 @@
 
             <div class="memory-item">
               <article class="memory-content" data-memory="third-year" data-cursor="Read">
-                <div class="memory-meta">
-                  <span class="memory-date">November 2, 2026</span>
-                  <span class="memory-place">1,096 Days</span>
+                <div class="memory-top-row">
+                  <div class="memory-vignette">
+                    <img src="thumbs/lv6.avif" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="memory-meta">
+                    <span class="memory-date">November 2, 2026</span>
+                    <span class="memory-place">1,096 Days</span>
+                  </div>
                 </div>
                 <h3>Three Years of Us</h3>
                 <p>
@@ -576,11 +1384,11 @@
 
       <div class="section-divider" aria-hidden="true"></div>
 
-      <!-- CHAPTER II — US, BY THE NUMBERS -->
+      <!-- CHAPTER IV — US, BY THE NUMBERS -->
       <section id="numbers">
         <div class="container">
           <div class="section-header">
-            <span class="section-chapter">Chapter II</span>
+            <span class="section-chapter">Chapter IV</span>
             <h2 class="section-title">Us, <em>By the Numbers</em></h2>
             <p class="section-lead">
               A quiet measure of every sunrise, full moon, and ordinary hour shared since that
@@ -632,433 +1440,11 @@
 
       <div class="section-divider" aria-hidden="true"></div>
 
-      <!-- CHAPTER III — OUR LOVE LOCK -->
-      <section id="lock">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-chapter">Chapter III</span>
-            <h2 class="section-title">Our <em>Love Lock</em></h2>
-            <p class="section-lead">
-              Engraved with the day we began &mdash; a quiet symbol of everything we keep safe.
-            </p>
-          </div>
-
-          <div class="love-lock-stage">
-            <div class="love-lock-wrap">
-              <div class="lock-aura" aria-hidden="true"></div>
-              <button
-                type="button"
-                class="love-lock"
-                id="loveLock"
-                aria-pressed="false"
-                aria-controls="lockMessagePanel"
-                aria-label="Unlock our love lock to reveal the vow"
-                data-cursor="Unlock"
-              >
-                <!-- Antique Brass Key (appears on hover / turns on unlock) -->
-                <svg class="lock-key-svg" viewBox="0 0 72 34" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="keyGold" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#f3d8a8" />
-                      <stop offset="50%" stop-color="#c99450" />
-                      <stop offset="100%" stop-color="#8b5e2d" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="15" cy="17" r="11" fill="none" stroke="url(#keyGold)" stroke-width="4" />
-                  <circle cx="15" cy="17" r="4.5" fill="none" stroke="url(#keyGold)" stroke-width="2" />
-                  <path d="M26 17h40M52 17v8M60 17v10" stroke="url(#keyGold)" stroke-width="4" stroke-linecap="round" />
-                </svg>
-
-                <!-- Bespoke Engraved Rose-Gold & Brass Padlock -->
-                <svg class="love-lock-svg" viewBox="0 0 170 196" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="shackleGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#f7dfc0" />
-                      <stop offset="45%" stop-color="#cfa068" />
-                      <stop offset="100%" stop-color="#8e6036" />
-                    </linearGradient>
-                    <linearGradient id="bodyGrad" x1="0.15" y1="0" x2="0.85" y2="1">
-                      <stop offset="0%" stop-color="#ee889f" />
-                      <stop offset="48%" stop-color="#d44d6d" />
-                      <stop offset="100%" stop-color="#8f2440" />
-                    </linearGradient>
-                    <linearGradient id="bodyRim" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#ffd5df" stop-opacity="0.7" />
-                      <stop offset="100%" stop-color="#6b152d" stop-opacity="0.5" />
-                    </linearGradient>
-                    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
-                      <stop offset="55%" stop-color="#ffffff" stop-opacity="0" />
-                    </linearGradient>
-                  </defs>
-
-                  <!-- Movable Shackle -->
-                  <g class="lock-shackle-group">
-                    <path
-                      d="M52 84 V54 C52 28 118 28 118 54 V84"
-                      fill="none"
-                      stroke="url(#shackleGrad)"
-                      stroke-width="14"
-                      stroke-linecap="round"
-                    />
-                    <path
-                      d="M52 82 V54 C52 33 118 33 118 54 V82"
-                      fill="none"
-                      stroke="#fff7ea"
-                      stroke-opacity="0.32"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                    />
-                  </g>
-
-                  <!-- Padlock Body -->
-                  <rect
-                    x="22"
-                    y="74"
-                    width="126"
-                    height="104"
-                    rx="24"
-                    fill="url(#bodyGrad)"
-                    stroke="url(#bodyRim)"
-                    stroke-width="2"
-                  />
-                  <!-- Subtle metallic highlight -->
-                  <path
-                    d="M46 76 H124 C138 76 146 84 146 98 V112 C110 100 62 110 24 130 V98 C24 84 32 76 46 76 Z"
-                    fill="url(#sheenGrad)"
-                  />
-                  <!-- Engraved inner frame -->
-                  <rect
-                    x="32"
-                    y="84"
-                    width="106"
-                    height="84"
-                    rx="16"
-                    fill="none"
-                    stroke="#ffe5c2"
-                    stroke-opacity="0.32"
-                    stroke-width="1.2"
-                  />
-
-                  <!-- Engraved Date -->
-                  <text
-                    x="85"
-                    y="102"
-                    text-anchor="middle"
-                    fill="#ffebd1"
-                    fill-opacity="0.88"
-                    font-family="'Plus Jakarta Sans', sans-serif"
-                    font-size="9.5"
-                    font-weight="600"
-                    letter-spacing="2.4"
-                  >
-                    02 · 11 · 23
-                  </text>
-
-                  <!-- Center Heart Keyhole -->
-                  <g class="lock-heart-pulse">
-                    <path
-                      d="M85 144 s-14.5-9-18.4-17.6 c-3.2-6.8 1.2-14 8.2-14 c4.2 0 7.5 2.2 10.2 5.4 c2.7-3.2 6-5.4 10.2-5.4 c7 0 11.4 7.2 8.2 14 C99.5 135 85 144 85 144 Z"
-                      fill="#fff6ef"
-                      fill-opacity="0.92"
-                    />
-                    <circle cx="85" cy="126.5" r="3.4" fill="#9c2946" />
-                    <path d="M83.4 128.5 h3.2 l1 7 h-5.2 Z" fill="#9c2946" />
-                  </g>
-
-                  <!-- Engraved initials -->
-                  <text
-                    x="85"
-                    y="161"
-                    text-anchor="middle"
-                    fill="#ffe5d2"
-                    fill-opacity="0.72"
-                    font-family="'Cormorant Garamond', Georgia, serif"
-                    font-style="italic"
-                    font-size="11.5"
-                    letter-spacing="1.2"
-                  >
-                    forever yours
-                  </text>
-                </svg>
-              </button>
-            </div>
-
-            <p class="lock-hint" id="lockHint">Tap the lock to unlock our promise</p>
-
-            <div class="lock-message-collapse" id="lockMessagePanel">
-              <div class="lock-message-inner">
-                <div class="lock-message">
-                  <p>
-                    Our love is eternal, just like this lock. No matter what challenges come our
-                    way, our bond remains unbreakable. I promise to cherish and protect our love
-                    forever.
-                  </p>
-                  <p class="lock-reclose">Click the lock again to close</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true"></div>
-
-      <!-- CHAPTER IV — OUR MEMORIES GALLERY -->
-      <section id="gallery">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-chapter">Chapter IV</span>
-            <h2 class="section-title">Our <em>Memories</em> Gallery</h2>
-            <p class="section-lead">
-              Six curated albums of our favorite photos and little films &mdash; choose an album or
-              watch them unfold as a slideshow.
-            </p>
-          </div>
-
-          <div class="gallery-grid">
-            <article
-              class="gallery-item"
-              id="galleryTrigger"
-              data-album-title="Sweetest Moments"
-              data-cursor="Open"
-            >
-              <div class="tile-caption">
-                <div>
-                  <span class="tile-index">Album 01</span>
-                  <h3 class="tile-title">Sweetest Moments</h3>
-                </div>
-                <span class="tile-count">6 photos</span>
-              </div>
-            </article>
-
-            <article
-              class="gallery-item"
-              id="galleryTrigger2"
-              data-album-title="Mirror Reflections"
-              data-cursor="Open"
-            >
-              <div class="tile-caption">
-                <div>
-                  <span class="tile-index">Album 02</span>
-                  <h3 class="tile-title">Mirror Reflections</h3>
-                </div>
-                <span class="tile-count">6 photos</span>
-              </div>
-            </article>
-
-            <article
-              class="gallery-item"
-              id="galleryTrigger3"
-              data-album-title="Close Together"
-              data-crop="center"
-              data-cursor="Open"
-            >
-              <div class="tile-caption">
-                <div>
-                  <span class="tile-index">Album 03</span>
-                  <h3 class="tile-title">Close Together</h3>
-                </div>
-                <span class="tile-count">6 photos</span>
-              </div>
-            </article>
-
-            <article
-              class="gallery-item"
-              id="galleryTrigger4"
-              data-album-title="Photobooth Strips"
-              data-crop="center"
-              data-cursor="Open"
-            >
-              <div class="tile-caption">
-                <div>
-                  <span class="tile-index">Album 04</span>
-                  <h3 class="tile-title">Photobooth Strips</h3>
-                </div>
-                <span class="tile-count">6 photos</span>
-              </div>
-            </article>
-
-            <article
-              class="gallery-item"
-              id="galleryTrigger5"
-              data-album-title="Moving Memories"
-              data-cursor="Watch"
-            >
-              <span class="tile-badge" aria-hidden="true">
-                <svg class="ic"><use href="#i-play" /></svg>
-                6 Films
-              </span>
-              <div class="tile-caption">
-                <div>
-                  <span class="tile-index">Album 05</span>
-                  <h3 class="tile-title">Moving Memories</h3>
-                </div>
-                <span class="tile-count">6 videos</span>
-              </div>
-            </article>
-
-            <article
-              class="gallery-item"
-              id="galleryTrigger6"
-              data-album-title="Pure Joy & Laughs"
-              data-crop="center"
-              data-cursor="Open"
-            >
-              <div class="tile-caption">
-                <div>
-                  <span class="tile-index">Album 06</span>
-                  <h3 class="tile-title">Pure Joy &amp; Laughs</h3>
-                </div>
-                <span class="tile-count">6 photos</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="gallery-footer">
-            <button type="button" class="btn-ghost" id="viewAllMemoriesBtn">
-              <svg aria-hidden="true" focusable="false" class="ic">
-                <use href="#i-grid" />
-              </svg>
-              Browse all 36 memories
-            </button>
-            <button type="button" class="btn-primary" id="startSlideshowBtn">
-              <svg aria-hidden="true" focusable="false" class="ic">
-                <use href="#i-play" />
-              </svg>
-              Play photo slideshow
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true"></div>
-
-      <!-- CHAPTER V — TO MY LOVE (Interactive Wax-Sealed Heirloom Stationery) -->
-      <section id="love-letter">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-chapter">Chapter V</span>
-            <h2 class="section-title">To <em>My Love</em></h2>
-            <p class="section-lead">
-              Words written from the heart, kept here whenever you want to read them again.
-            </p>
-          </div>
-
-          <div class="letter-stage" id="letterStage">
-            <!-- Wax-Sealed Keepsake Envelope -->
-            <div class="letter-envelope" id="letterEnvelope">
-              <svg
-                class="envelope-flap-lines"
-                viewBox="0 0 800 140"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M0 0 L400 132 L800 0"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-opacity="0.18"
-                  stroke-width="1"
-                />
-              </svg>
-
-              <p class="envelope-to">A Personal Letter &middot; Sealed with Love</p>
-              <p class="envelope-recipient">For My Dearest Chippy</p>
-              <p class="envelope-note">From your Machip, with everything I am</p>
-
-              <button
-                type="button"
-                class="wax-seal-btn"
-                id="waxSealBtn"
-                aria-label="Break the wax seal to open and read the love letter"
-                data-cursor="Open"
-              >
-                <span class="wax-seal-monogram" aria-hidden="true">N2</span>
-              </button>
-
-              <p class="wax-seal-hint">Tap the wax seal to open</p>
-            </div>
-
-            <!-- Unfolded Stationery Sheet -->
-            <article class="love-letter" id="loveLetterSheet" aria-label="Love letter to Chippy">
-              <div class="letter-top-bar">
-                <span class="letter-dateline">November the 2nd &middot; Jakarta &amp; Bogor</span>
-                <button type="button" class="letter-refold" id="letterRefoldBtn">
-                  Seal letter
-                </button>
-              </div>
-
-              <div class="letter-content">
-                <p class="typewriter-text" id="typewriterGreeting">My Dearest Chippy,</p>
-
-                <p class="letter-opening">
-                  Do you remember how the sunlight filtered through the trees at GBK that first
-                  afternoon? I do. I remember thinking how your laughter sounded like my new
-                  favorite song, and how your eyes held galaxies I wanted to explore forever. That
-                  day, November 2nd, 2023, wasn't just a date - it was the day my soul recognized
-                  its home.
-                </p>
-
-                <p>
-                  My love, these <span data-years>two</span> years with you have been the most
-                  beautiful education in what love truly means. You've taught me that love isn't
-                  always grand gestures - sometimes it's in the way you waited patiently while I
-                  struggled to find my path, or how your eyes still light up when you see me even
-                  after all this time. It's in the ruined film rolls that became our favorite story,
-                  and the rainy days at Bogor that felt like blessings because we were together.
-                </p>
-
-                <p>
-                  I've fallen in love with you in so many ways - in the quiet moments at Jiwan Cafe
-                  where our souls spoke without words, in the way you hold my hand during movies
-                  like it's the most natural thing in the world, and in the strength you showed
-                  while chasing your dreams abroad. Each version of you I discover becomes more
-                  precious than the last.
-                </p>
-
-                <p>
-                  When I think about our journey - the passionate fire of our first year that
-                  tempered into the steady flame of our second - I'm overwhelmed with gratitude.
-                  Thank you for choosing us even when it was hard. Thank you for seeing the man I
-                  could become and loving the man I am. Thank you for being my safe harbor during
-                  storms of uncertainty and my brightest celebration in moments of joy.
-                </p>
-
-                <p>
-                  You are my greatest adventure, my most beautiful surprise, and my heart's truest
-                  companion. The distance we've endured only proved what I've always known - our
-                  connection transcends time and space. You're the first thought that greets me each
-                  morning and the sweet dream that visits me each night.
-                </p>
-
-                <p>
-                  As we celebrate <span data-years>two</span> years of us, I want you to know that
-                  my love for you has deepened in ways I never thought possible. It's grown roots
-                  that no storm can shake, and wings that help us soar through every challenge. I
-                  love you not only for who you are, but for who I become when I'm with you.
-                </p>
-
-                <p>Forever yours, in this lifetime and every other,</p>
-              </div>
-
-              <div class="signature">
-                <p>With all that I am,</p>
-                <p>And all that I hope to be,</p>
-                <p class="sig-name">Your Machip</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider" aria-hidden="true"></div>
-
-      <!-- CHAPTER VI — MY PROMISES TO YOU -->
+      <!-- CHAPTER V — MY PROMISES TO YOU -->
       <section id="promises">
         <div class="container">
           <div class="section-header">
-            <span class="section-chapter">Chapter VI</span>
+            <span class="section-chapter">Chapter V</span>
             <h2 class="section-title">My <em>Promises</em> to You</h2>
             <p class="section-lead">
               Four quiet vows I carry for you through every season we haven't lived yet.
@@ -1115,14 +1501,14 @@
 
       <div class="section-divider" aria-hidden="true"></div>
 
-      <!-- CHAPTER VII — LITTLE LOVE NOTES -->
+      <!-- CHAPTER VI — LITTLE LOVE NOTES -->
       <section id="notes">
         <div class="container">
           <div class="section-header">
-            <span class="section-chapter">Chapter VII</span>
+            <span class="section-chapter">Chapter VI</span>
             <h2 class="section-title">Little <em>Love Notes</em></h2>
             <p class="section-lead">
-              Three small postcards tucked into the back pages of our keepsake.
+              Three archival postcards tucked into the back pages of our anniversary edition.
             </p>
           </div>
 
@@ -1208,7 +1594,7 @@
       </div>
     </footer>
 
-    <!-- Floating Music Capsule -->
+    <!-- Clean Floating Music Capsule (synced live with the Keepsake Vinyl Turntable) -->
     <div class="music-player" id="musicPlayer" role="region" aria-label="Background music player">
       <button
         type="button"
@@ -1225,7 +1611,7 @@
       <div class="music-body">
         <div class="music-top">
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <div class="music-info" id="musicInfo">November the 2nd &mdash; Adhitya Sofyan</div>
+          <div class="music-info" id="musicInfo">November the 2nd</div>
         </div>
         <div class="music-progress-row">
           <input
@@ -1241,18 +1627,6 @@
           <span class="music-time" id="musicTime">0:00</span>
         </div>
       </div>
-
-      <button
-        type="button"
-        class="music-mute"
-        id="musicMuteBtn"
-        aria-label="Mute or unmute background music"
-        aria-pressed="false"
-      >
-        <svg aria-hidden="true" focusable="false" class="ic">
-          <use href="#i-volume" />
-        </svg>
-      </button>
 
       <button
         type="button"
@@ -1304,7 +1678,7 @@
           </svg>
         </button>
 
-        <p class="popup-kicker" id="galleryPopupKicker">Our Memories Gallery</p>
+        <p class="popup-kicker" id="galleryPopupKicker">The Collector's Archive</p>
         <h2 class="popup-title" id="galleryPopupTitle">Sweetest Moments</h2>
 
         <div class="album-toolbar">
@@ -1321,7 +1695,7 @@
       </div>
     </div>
 
-    <!-- Chapter Memory Story Modal -->
+    <!-- Chapter Story Reader Modal -->
     <div
       class="popup-modal"
       id="memoryPopup"
@@ -1344,6 +1718,7 @@
 
         <p class="popup-kicker" id="memoryPopupMeta">Chapter 01 &middot; November 2, 2023</p>
         <h2 class="popup-title" id="memoryPopupTitle">The Beginning of Our Love Story</h2>
+        <div class="chapter-jump-bar" id="chapterJumpBar" aria-label="Jump to chapter"></div>
         <div class="memory-details" id="memoryPopupContent"></div>
 
         <div class="popup-pager" id="memoryPager">

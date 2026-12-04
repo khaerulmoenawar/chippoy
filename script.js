@@ -1,6 +1,6 @@
 /* ==========================================================================
-   November the 2nd — Interactive Keepsake Engine
-   Fluid, accessible, zero-dependency vanilla JavaScript
+   November the 2nd — Collector's Edition Interactive Engine
+   Zero-dependency ES6 · 60fps Canvas · Physics Deck · Gift Vault · Archive
    ========================================================================== */
 "use strict";
 
@@ -53,9 +53,9 @@ addEventListener("popstate", () => {
   }
 });
 
-/* ---------- subtle optional Web Audio chime (fails silently if blocked) ---------- */
+/* ---------- subtle optional Web Audio harp chime ---------- */
 let audioCtx = null;
-function playSoftChime(notes = [523.25, 659.25, 783.99, 1046.5], gainPeak = 0.04) {
+function playSoftChime(notes = [523.25, 659.25, 783.99, 1046.5], gainPeak = 0.036) {
   if (REDUCE) return;
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -67,19 +67,19 @@ function playSoftChime(notes = [523.25, 659.25, 783.99, 1046.5], gainPeak = 0.04
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now + idx * 0.065);
-      gain.gain.setValueAtTime(0.0001, now + idx * 0.065);
-      gain.gain.exponentialRampToValueAtTime(gainPeak, now + idx * 0.065 + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.85);
+      osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+      gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + idx * 0.06 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.82);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start(now + idx * 0.065);
-      osc.stop(now + idx * 0.065 + 0.9);
+      osc.start(now + idx * 0.06);
+      osc.stop(now + idx * 0.06 + 0.88);
     });
   } catch (e) {}
 }
 
-/* ---------- memory chapters (all personal stories preserved verbatim) ---------- */
+/* ---------- 9 personal story chapters (verbatim) ---------- */
 const memoryDetails = {
   "first-date": {
     chapter: "Chapter 01",
@@ -185,7 +185,83 @@ const memoryDetails = {
   },
 };
 
-/* ---------- curated gallery catalog (all 30 photos + 6 restored videos) ---------- */
+/* ---------- keepsake jar curated cards (rooted in their real moments) ---------- */
+const defaultJarNotes = [
+  {
+    id: "j1",
+    tag: "Memory",
+    title: "Sunset Beneath GBK Trees",
+    body: "The quiet magic of that golden afternoon on November 2nd — when your laughter became my new favorite song and my heart finally recognized its home.",
+  },
+  {
+    id: "j2",
+    tag: "Memory",
+    title: "The Ruined Film Roll",
+    body: "Our hilarious aquarium adventure where we gifted an analog camera and somehow ruined the roll the very same day — turning a mistake into one of our sweetest stories.",
+  },
+  {
+    id: "j3",
+    tag: "Memory",
+    title: "Across Jakarta on Two Wheels",
+    body: "Navigating Jakarta's chaotic streets together on our first motorcycle ride — utterly exhausting, completely unforgettable, and pure romantic comedy.",
+  },
+  {
+    id: "j4",
+    tag: "Sanctuary",
+    title: "Quiet Hours at Jiwan Cafe",
+    body: "Hands clasped across the table in Bogor while afternoon light painted your smile and time slowed down just enough for our dreams to breathe.",
+  },
+  {
+    id: "j5",
+    tag: "Memory",
+    title: "Liquid Sunshine in Bogor",
+    body: "Waiting out sudden rain showers together at Bogor Botanical Gardens, sharing a heartfelt homemade cake baked with family love.",
+  },
+  {
+    id: "j6",
+    tag: "Milestone",
+    title: "Graduation Gowns & Two Families",
+    body: "Standing proud on September 19th as our worlds and families met for the first time — celebrating how far we had climbed side by side.",
+  },
+  {
+    id: "j7",
+    tag: "Strength",
+    title: "Late-Night Video Calls",
+    body: "Proof that distance never shrinks real love: cheering each other through job hunts and scholarship dreams, even simply doing our own things together.",
+  },
+  {
+    id: "j8",
+    tag: "Memory",
+    title: "Holding Hands in the Dark Theater",
+    body: "Our first movie date — a quiet oasis where resumes and applications faded away and it was just laughter, comfort, and your hand in mine.",
+  },
+  {
+    id: "j9",
+    tag: "Reason",
+    title: "How Your Eyes Light Up",
+    body: "Even after all these seasons, the way your eyes still brighten the moment you see me reminds me every day how lucky I am to be yours.",
+  },
+  {
+    id: "j10",
+    tag: "Gratitude",
+    title: "My Safe Harbor",
+    body: "Thank you for loving who I am while believing in who I am becoming, and for standing steady beside me whenever the skies turned uncertain.",
+  },
+  {
+    id: "j11",
+    tag: "Promise",
+    title: "Roots and Wings",
+    body: "May our love always have roots deep enough to weather any storm, and wings wide enough to help both of us chase our biggest dreams.",
+  },
+  {
+    id: "j12",
+    tag: "Wish",
+    title: "Every November Yet to Come",
+    body: "Here is to never stopping discovering new sides of each other — and to turning every ordinary afternoon into a keepsake worth remembering.",
+  },
+];
+
+/* ---------- curated gallery catalog (30 photos + 6 intact videos) ---------- */
 const thumb = (src) => "thumbs/" + src;
 const view = (src) => "view/" + src;
 const vsrc = (src) => "vsmall/" + src;
@@ -272,47 +348,156 @@ const galleryAssets = {
   galleryAssets["all-memories"] = all;
 })();
 
-/* ---------- ambient golden-rose motes (paused when offscreen or hidden) ---------- */
-function createHearts() {
-  const box = $("#heartsContainer");
-  if (!box || REDUCE || LOW_POWER) return;
-  const frag = document.createDocumentFragment();
-  const count = FINE ? 18 : 9;
-  for (let i = 0; i < count; i++) {
-    const m = document.createElement("span");
-    const isHeart = i % 3 !== 0;
-    m.className = "heart-mote" + (isHeart ? "" : " is-gold");
-    m.textContent = isHeart ? "\u2665" : "\u2726";
-    m.setAttribute("aria-hidden", "true");
-    m.style.cssText =
-      `left:${rand(3, 97).toFixed(1)}%;` +
-      `font-size:${rand(9, 17).toFixed(1)}px;` +
-      `--mote-op:${rand(0.12, 0.34).toFixed(2)};` +
-      `--mote-dx:${rand(-40, 40).toFixed(0)}px;` +
-      `--mote-rot:${rand(-140, 140).toFixed(0)}deg;` +
-      `animation-duration:${rand(16, 28).toFixed(1)}s;` +
-      `animation-delay:${-rand(0, 26).toFixed(1)}s`;
-    frag.appendChild(m);
-  }
-  box.appendChild(frag);
+/* ---------- persistent favorites store for gallery items ---------- */
+const mediaFavs = new Set();
+try {
+  const raw = JSON.parse(localStorage.getItem("anniversaryMediaFavs") || "[]");
+  if (Array.isArray(raw)) raw.forEach((s) => mediaFavs.add(s));
+} catch (e) {}
+
+const favListeners = new Set();
+function saveMediaFavs() {
+  try {
+    localStorage.setItem("anniversaryMediaFavs", JSON.stringify([...mediaFavs]));
+  } catch (e) {}
+  const lbl = $("#favCountLabel");
+  if (lbl) lbl.textContent = `Favorites (${mediaFavs.size})`;
+  favListeners.forEach((fn) => fn());
 }
 
-function initAmbientPause() {
-  const root = document.documentElement;
-  document.addEventListener("visibilitychange", () => root.classList.toggle("paused", document.hidden));
-  if (!("IntersectionObserver" in window)) return;
-  const hdr = $("header");
-  if (hdr) {
-    new IntersectionObserver(([e]) => hdr.classList.toggle("offscreen", !e.isIntersecting)).observe(hdr);
-  }
-  const so = new IntersectionObserver(
-    (es) => es.forEach((e) => e.target.classList.toggle("offscreen", !e.isIntersecting)),
-    { rootMargin: "140px" }
-  );
-  $$("section").forEach((s) => so.observe(s));
+function toggleMediaFav(src) {
+  if (mediaFavs.has(src)) mediaFavs.delete(src);
+  else mediaFavs.add(src);
+  saveMediaFavs();
+  return mediaFavs.has(src);
 }
 
-/* ---------- cinematic intro (preserves <em> italics inside <h1>!) ---------- */
+/* ---------- 60fps HiDPI golden-hour bokeh & silk petals canvas ---------- */
+function initPetalCanvas() {
+  const canvas = $("#petalCanvas");
+  if (!canvas || REDUCE || LOW_POWER) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let w = 0,
+    h = 0,
+    dpr = 1,
+    raf = 0;
+  let pointerX = -9999,
+    pointerY = -9999;
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  addEventListener("resize", resize, { passive: true });
+
+  if (FINE) {
+    addEventListener(
+      "mousemove",
+      (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+      },
+      { passive: true }
+    );
+  }
+
+  const count = FINE ? 26 : 12;
+  const items = Array.from({ length: count }, (_, i) => ({
+    kind: i % 3 === 0 ? "bokeh" : "petal",
+    x: rand(0, w),
+    y: rand(0, h),
+    r: i % 3 === 0 ? rand(6, 20) : rand(4, 9),
+    vx: rand(-0.18, 0.24),
+    vy: rand(-0.35, -0.12),
+    rot: rand(0, Math.PI * 2),
+    vrot: rand(-0.012, 0.012),
+    phase: rand(0, Math.PI * 2),
+    op: i % 3 === 0 ? rand(0.06, 0.16) : rand(0.14, 0.34),
+    gold: i % 2 === 0,
+  }));
+
+  let last = performance.now();
+  const draw = (now) => {
+    if (document.hidden) {
+      raf = 0;
+      return;
+    }
+    const dt = Math.min(32, now - last) / 16.67;
+    last = now;
+    ctx.clearRect(0, 0, w, h);
+
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const roseRGB = dark ? "235, 118, 144" : "212, 70, 103";
+    const goldRGB = dark ? "218, 178, 127" : "196, 149, 82";
+
+    for (let i = 0; i < items.length; i++) {
+      const p = items[i];
+      p.phase += 0.012 * dt;
+      p.x += (p.vx + Math.sin(p.phase) * 0.22) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vrot * dt;
+
+      // Subtle breeze away from pointer
+      const dx = p.x - pointerX;
+      const dy = p.y - pointerY;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < 14000 && d2 > 1) {
+        const d = Math.sqrt(d2);
+        p.x += (dx / d) * 0.7 * dt;
+        p.y += (dy / d) * 0.7 * dt;
+      }
+
+      if (p.y < -30) {
+        p.y = h + 26;
+        p.x = rand(0, w);
+      }
+      if (p.x < -30) p.x = w + 24;
+      if (p.x > w + 30) p.x = -24;
+
+      const rgb = p.gold ? goldRGB : roseRGB;
+      if (p.kind === "bokeh") {
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(${rgb}, ${p.op})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = `rgba(${rgb}, ${p.op})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  };
+
+  const start = () => {
+    if (!raf && !document.hidden) {
+      last = performance.now();
+      raf = requestAnimationFrame(draw);
+    }
+  };
+  document.addEventListener("visibilitychange", () => {
+    document.documentElement.classList.toggle("paused", document.hidden);
+    if (!document.hidden) start();
+  });
+  start();
+}
+
+/* ---------- cinematic italic-preserving intro ---------- */
 function initIntro() {
   const root = document.documentElement;
   const h1 = $("header h1");
@@ -332,8 +517,7 @@ function initIntro() {
 
   const chars = [];
   const wrapText = (str, parent) => {
-    const parts = str.split(/(\s+)/);
-    parts.forEach((part) => {
+    str.split(/(\s+)/).forEach((part) => {
       if (!part) return;
       if (/^\s+$/.test(part)) {
         parent.appendChild(document.createTextNode(" "));
@@ -368,7 +552,7 @@ function initIntro() {
   const kicker = $(".hero-kicker");
   const sub = $(".subtitle");
   const panel = $(".countdown-panel");
-  const prints = $$(".hero-keepsake");
+  const deckCol = $(".hero-deck-col");
 
   if (kicker) {
     kicker.animate(
@@ -376,7 +560,7 @@ function initIntro() {
         { opacity: 0, transform: "translateY(14px)" },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 700, delay: 80, easing: E, fill: "backwards" }
+      { duration: 680, delay: 60, easing: E, fill: "backwards" }
     );
   }
   chars.forEach((c, idx) => {
@@ -385,41 +569,165 @@ function initIntro() {
         { transform: "translateY(108%) rotate(4deg)", opacity: 0 },
         { transform: "none", opacity: 1 },
       ],
-      { duration: 850, delay: 160 + idx * 32, easing: E, fill: "backwards" }
+      { duration: 820, delay: 140 + idx * 30, easing: E, fill: "backwards" }
     );
   });
   if (sub) {
     sub.animate(
       [
-        { opacity: 0, transform: "translateY(16px)" },
+        { opacity: 0, transform: "translateY(14px)" },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 750, delay: 560, easing: E, fill: "backwards" }
+      { duration: 720, delay: 500, easing: E, fill: "backwards" }
     );
   }
   if (panel) {
     panel.animate(
       [
-        { opacity: 0, transform: "translateY(22px) scale(0.98)" },
+        { opacity: 0, transform: "translateY(20px) scale(0.98)" },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 850, delay: 700, easing: E, fill: "backwards" }
+      { duration: 820, delay: 620, easing: E, fill: "backwards" }
     );
   }
-  prints.forEach((p, i) => {
-    p.animate(
+  if (deckCol) {
+    deckCol.animate(
       [
-        { opacity: 0, transform: `translateY(26px) rotate(${i === 0 ? -9 : 9}deg) scale(0.94)` },
-        { opacity: 1, transform: `rotate(${i === 0 ? -5.5 : 5}deg)` },
+        { opacity: 0, transform: "translateY(26px) scale(0.96)" },
+        { opacity: 1, transform: "none" },
       ],
-      { duration: 1000, delay: 820 + i * 140, easing: E, fill: "backwards" }
+      { duration: 920, delay: 700, easing: E, fill: "backwards" }
     );
-  });
-
+  }
   root.classList.remove("intro-pre");
 }
 
-/* ---------- theme toggle (View Transitions circular reveal) ---------- */
+/* ---------- interactive draggable 3D keepsake Polaroid deck ---------- */
+function initPolaroidDeck() {
+  const deck = $("#polaroidDeck");
+  const prevBtn = $("#deckPrevBtn");
+  const nextBtn = $("#deckNextBtn");
+  const expandBtn = $("#deckExpandBtn");
+  const statusEl = $("#deckStatus");
+  if (!deck) return;
+
+  const cards = $$(".polaroid-card", deck);
+  if (!cards.length) return;
+  let order = cards.map((_, i) => i);
+
+  const deckAssets = cards.map((c) => ({
+    type: "image",
+    src: c.dataset.src,
+    album: c.dataset.album || "Keepsake Prints",
+  }));
+
+  const syncPositions = () => {
+    order.forEach((cardIdx, pos) => {
+      const card = cards[cardIdx];
+      card.dataset.pos = String(pos);
+      card.style.transform = "";
+    });
+    if (statusEl) {
+      statusEl.textContent = `Drag or tap print \u00b7 ${order[0] + 1} / ${cards.length}`;
+    }
+  };
+
+  const stepNext = (throwDir = 1) => {
+    const topCard = cards[order[0]];
+    if (!REDUCE && topCard && topCard.animate) {
+      topCard.animate(
+        [
+          { transform: topCard.style.transform || "rotate(-1.5deg)", opacity: 1 },
+          { transform: `translate3d(${throwDir * 150}px, -18px, 0) rotate(${throwDir * 14}deg)`, opacity: 0.2 },
+        ],
+        { duration: 240, easing: "cubic-bezier(0.4, 0, 1, 1)" }
+      );
+    }
+    order.push(order.shift());
+    syncPositions();
+  };
+
+  const stepPrev = () => {
+    order.unshift(order.pop());
+    syncPositions();
+  };
+
+  // Drag / flick physics on top card
+  let dragging = false;
+  let startX = 0,
+    startY = 0,
+    dx = 0,
+    dy = 0,
+    activeCard = null;
+
+  deck.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return;
+    activeCard = cards[order[0]];
+    if (!activeCard) return;
+    dragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    dx = 0;
+    dy = 0;
+    activeCard.classList.add("is-dragging");
+    try {
+      deck.setPointerCapture(e.pointerId);
+    } catch (err) {}
+  });
+
+  deck.addEventListener("pointermove", (e) => {
+    if (!dragging || !activeCard) return;
+    dx = e.clientX - startX;
+    dy = e.clientY - startY;
+    const rot = -1.5 + dx * 0.065;
+    activeCard.style.transform = `translate3d(${dx}px, ${dy * 0.3}px, 0) rotate(${rot}deg)`;
+  });
+
+  const endDrag = () => {
+    if (!dragging || !activeCard) return;
+    dragging = false;
+    activeCard.classList.remove("is-dragging");
+    const absX = Math.abs(dx);
+    if (absX > 72) {
+      stepNext(dx >= 0 ? 1 : -1);
+    } else if (absX < 8 && Math.abs(dy) < 8) {
+      // Gentle tap advances deck cleanly
+      stepNext(1);
+    } else {
+      activeCard.style.transform = "";
+    }
+    activeCard = null;
+  };
+
+  deck.addEventListener("pointerup", endDrag);
+  deck.addEventListener("pointercancel", endDrag);
+
+  if (nextBtn) nextBtn.addEventListener("click", () => stepNext(1));
+  if (prevBtn) prevBtn.addEventListener("click", stepPrev);
+  if (expandBtn) {
+    expandBtn.addEventListener("click", () => openLightbox(deckAssets, order[0]));
+  }
+
+  syncPositions();
+}
+
+/* ---------- magnetic buttons on desktop fine pointer ---------- */
+function initMagneticButtons() {
+  if (!FINE || REDUCE) return;
+  $$(".magnetic").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) * 0.16;
+      const y = (e.clientY - (r.top + r.height / 2)) * 0.16;
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    });
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "";
+    });
+  });
+}
+
+/* ---------- theme toggle with radial View Transition ---------- */
 function initThemeToggle() {
   const btn = $("#themeToggle");
   const root = document.documentElement;
@@ -431,7 +739,7 @@ function initThemeToggle() {
     root.setAttribute("data-theme", dark ? "dark" : "pink");
     const u = btn.querySelector("use");
     if (u) u.setAttribute("href", dark ? "#i-sun" : "#i-moon");
-    if (meta) meta.content = dark ? "#161110" : "#fbf7f3";
+    if (meta) meta.content = dark ? "#151110" : "#fbf7f2";
     btn.setAttribute("aria-label", dark ? "Switch to golden hour light theme" : "Switch to candlelit dark theme");
   };
 
@@ -460,7 +768,7 @@ function initThemeToggle() {
       .then(() =>
         root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
-          { duration: 720, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
+          { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
         )
       )
       .catch(() => {});
@@ -468,7 +776,7 @@ function initThemeToggle() {
   });
 }
 
-/* ---------- mobile navigation drawer ---------- */
+/* ---------- race-free mobile navigation drawer ---------- */
 function initMobileNav() {
   const btn = $("#menuToggle");
   const drawer = $("#mobileNav");
@@ -502,6 +810,7 @@ function initMobileNav() {
   drawer.addEventListener("click", (e) => {
     if (e.target === drawer) requestClose();
   });
+
   $$("a", drawer).forEach((a) => {
     a.addEventListener("click", (e) => {
       const href = a.getAttribute("href");
@@ -530,6 +839,7 @@ function initMobileNav() {
       }
     });
   });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && open && !$(".popup-modal.active") && !$(".image-lightbox-overlay")) {
       requestClose();
@@ -537,7 +847,7 @@ function initMobileNav() {
   });
 }
 
-/* ---------- precision rose-gold cursor & promise spotlight ---------- */
+/* ---------- precision rose-gold desktop cursor & promise spotlight ---------- */
 function initCustomCursor() {
   if (!FINE || REDUCE) return;
   const dot = $(".cursor-dot");
@@ -597,7 +907,7 @@ function initCustomCursor() {
     halo.classList.remove("is-down");
   });
 
-  const interactiveSel = 'a, button, [role="button"], input, .gallery-item, .memory-content, .popup-gallery-item';
+  const interactiveSel = 'a, button, [role="button"], input, textarea, .gallery-item, .memory-content, .popup-gallery-item, .ex-card, .polaroid-deck';
   let curHover = false;
   let curLabel = "";
 
@@ -624,7 +934,6 @@ function initCustomCursor() {
 
   document.addEventListener("mouseover", (e) => syncHover(e.target), { passive: true });
   document.addEventListener("click", (e) => setTimeout(() => syncHover(e.target), 10), { passive: true });
-
   document.addEventListener("mouseleave", () => {
     document.documentElement.classList.remove("cursor-on");
     if (tag) tag.classList.remove("is-visible");
@@ -646,7 +955,7 @@ function initCardSpotlight() {
   });
 }
 
-/* ---------- rose-gold particle flourishes ---------- */
+/* ---------- rose-gold celebratory particles ---------- */
 function spawnParticle(text, style, frames, opts) {
   const el = document.createElement("div");
   el.className = "fx-particle";
@@ -681,16 +990,13 @@ function heartBurst(x, y, count = 14) {
     const isSparkle = i % 3 === 0;
     spawnParticle(
       isSparkle ? "\u2726" : "\u2665",
-      {
-        color: colors[i % colors.length],
-        fontSize: `${rand(13, 21).toFixed(0)}px`,
-      },
+      { color: colors[i % colors.length], fontSize: `${rand(13, 21).toFixed(0)}px` },
       [
         { transform: `translate(${x}px, ${y}px) scale(0.5)`, opacity: 0 },
         { transform: `translate(${x + dx * 0.45}px, ${y + dy * 0.45}px) scale(1.15)`, opacity: 1, offset: 0.28 },
         { transform: `translate(${x + dx}px, ${y + dy}px) scale(0.45) rotate(${rand(-40, 40)}deg)`, opacity: 0 },
       ],
-      { duration: rand(1000, 1600), delay: i * 28, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+      { duration: rand(1000, 1550), delay: i * 26, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
     );
   }
 }
@@ -711,19 +1017,46 @@ function heartConfetti(n = 34) {
           opacity: 0,
         },
       ],
-      { duration: rand(2400, 4600), delay: i * 75, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)" }
+      { duration: rand(2400, 4400), delay: i * 70, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)" }
     );
   }
 }
 
-/* ---------- bespoke SVG love lock (fixed reveal + harmonic chime) ---------- */
+/* ---------- Gift Vault tab switcher ---------- */
+function initGiftVault() {
+  const tabs = $$(".vault-tab");
+  const panels = {
+    vinyl: $("#giftPanelVinyl"),
+    lock: $("#giftPanelLock"),
+    letter: $("#giftPanelLetter"),
+    jar: $("#giftPanelJar"),
+  };
+  if (!tabs.length) return;
+
+  const activate = (key) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.vault === key;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    Object.entries(panels).forEach(([k, p]) => {
+      if (p) p.classList.toggle("active", k === key);
+    });
+  };
+
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => activate(t.dataset.vault));
+  });
+}
+
+/* ---------- Gift II: Bespoke SVG Engraved Love Lock ---------- */
 function initLoveLock() {
   const lock = $("#loveLock");
   const panel = $("#lockMessagePanel");
   const hint = $("#lockHint");
   if (!lock || !panel) return;
 
-  const toggle = () => {
+  lock.addEventListener("click", () => {
     const open = lock.classList.toggle("unlocked");
     lock.setAttribute("aria-pressed", String(open));
     lock.setAttribute("data-cursor", open ? "Lock" : "Unlock");
@@ -738,14 +1071,12 @@ function initLoveLock() {
     if (!REDUCE) {
       const r = lock.getBoundingClientRect();
       heartBurst(r.left + r.width / 2, r.top + r.height / 2, 18);
-      if (!LOW_POWER) heartConfetti(28);
+      if (!LOW_POWER) heartConfetti(26);
     }
-  };
-
-  lock.addEventListener("click", toggle);
+  });
 }
 
-/* ---------- interactive wax-sealed heirloom love letter ---------- */
+/* ---------- Gift III: Bulletproof Wax-Sealed Heirloom Love Letter ---------- */
 let letterTimers = [];
 function clearLetterTimers() {
   letterTimers.forEach((id) => clearTimeout(id));
@@ -787,10 +1118,10 @@ function triggerLetterCascade() {
   }
 
   paragraphs.forEach((p, idx) => {
-    letterTimers.push(setTimeout(() => p.classList.add("visible"), 360 + idx * 120));
+    letterTimers.push(setTimeout(() => p.classList.add("visible"), 340 + idx * 115));
   });
   if (sig) {
-    letterTimers.push(setTimeout(() => sig.classList.add("visible"), 360 + paragraphs.length * 120 + 120));
+    letterTimers.push(setTimeout(() => sig.classList.add("visible"), 340 + paragraphs.length * 115 + 110));
   }
 }
 
@@ -835,11 +1166,9 @@ function initLoveLetter() {
       openLetter(sealBtn);
     });
   }
-
   if (envelope) {
     envelope.addEventListener("click", () => openLetter(sealBtn || envelope));
   }
-
   if (refoldBtn) {
     refoldBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -848,7 +1177,138 @@ function initLoveLetter() {
   }
 }
 
-/* ---------- upgraded floating music capsule ---------- */
+/* ---------- Gift IV: Interactive Keepsake Memory Jar + Personal Note Vault ---------- */
+function initKeepsakeJar() {
+  const card = $("#jarNoteCard");
+  const tagEl = $("#jarNoteTag");
+  const titleEl = $("#jarNoteTitle");
+  const bodyEl = $("#jarNoteBody");
+  const drawBtn = $("#jarDrawBtn");
+  const favBtn = $("#jarFavBtn");
+  const delBtn = $("#jarDeleteBtn");
+  const composeToggle = $("#jarComposeToggle");
+  const composer = $("#jarComposer");
+  const titleIn = $("#jarTitleInput");
+  const bodyIn = $("#jarBodyInput");
+  if (!card || !drawBtn) return;
+
+  let customNotes = [];
+  let favIds = new Set();
+  try {
+    const savedN = JSON.parse(localStorage.getItem("anniversaryJarNotes") || "[]");
+    if (Array.isArray(savedN)) customNotes = savedN;
+    const savedF = JSON.parse(localStorage.getItem("anniversaryJarFavs") || "[]");
+    if (Array.isArray(savedF)) savedF.forEach((id) => favIds.add(id));
+  } catch (e) {}
+
+  const allNotes = () => [...defaultJarNotes, ...customNotes];
+  let curIdx = 0;
+
+  const render = (animate = false) => {
+    const list = allNotes();
+    if (!list.length) return;
+    curIdx = ((curIdx % list.length) + list.length) % list.length;
+    const note = list[curIdx];
+    const isFav = favIds.has(note.id);
+    if (tagEl) {
+      tagEl.textContent = `Keepsake ${String(curIdx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")} \u00b7 ${note.tag || "Personal Note"}`;
+    }
+    if (titleEl) titleEl.textContent = note.title;
+    if (bodyEl) bodyEl.textContent = note.body;
+    if (favBtn) {
+      favBtn.classList.toggle("is-faved", isFav);
+      favBtn.setAttribute("aria-pressed", String(isFav));
+      const u = favBtn.querySelector("use");
+      if (u) u.setAttribute("href", isFav ? "#i-heart-fill" : "#i-heart");
+    }
+    if (delBtn) delBtn.hidden = !note.custom;
+
+    if (animate && !REDUCE && card.animate) {
+      card.animate(
+        [
+          { opacity: 0, transform: "translateY(14px) rotate(-1.5deg) scale(0.97)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 420, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+      );
+    }
+  };
+
+  drawBtn.addEventListener("click", () => {
+    const list = allNotes();
+    if (list.length > 1) {
+      let next = curIdx;
+      while (next === curIdx) next = Math.floor(Math.random() * list.length);
+      curIdx = next;
+    }
+    playSoftChime([587.33, 739.99], 0.024);
+    render(true);
+  });
+
+  if (favBtn) {
+    favBtn.addEventListener("click", () => {
+      const note = allNotes()[curIdx];
+      if (!note) return;
+      if (favIds.has(note.id)) favIds.delete(note.id);
+      else {
+        favIds.add(note.id);
+        const r = favBtn.getBoundingClientRect();
+        heartBurst(r.left + r.width / 2, r.top + r.height / 2, 8);
+      }
+      try {
+        localStorage.setItem("anniversaryJarFavs", JSON.stringify([...favIds]));
+      } catch (e) {}
+      render(false);
+    });
+  }
+
+  if (delBtn) {
+    delBtn.addEventListener("click", () => {
+      const note = allNotes()[curIdx];
+      if (!note || !note.custom) return;
+      customNotes = customNotes.filter((n) => n.id !== note.id);
+      try {
+        localStorage.setItem("anniversaryJarNotes", JSON.stringify(customNotes));
+      } catch (e) {}
+      curIdx = 0;
+      render(true);
+    });
+  }
+
+  if (composeToggle && composer) {
+    composeToggle.addEventListener("click", () => {
+      composer.hidden = !composer.hidden;
+      if (!composer.hidden && titleIn) titleIn.focus();
+    });
+    composer.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = titleIn.value.trim();
+      const b = bodyIn.value.trim();
+      if (!t || !b) return;
+      const newNote = {
+        id: "custom-" + Date.now(),
+        tag: "Your Note",
+        title: t,
+        body: b,
+        custom: true,
+      };
+      customNotes.push(newNote);
+      try {
+        localStorage.setItem("anniversaryJarNotes", JSON.stringify(customNotes));
+      } catch (err) {}
+      titleIn.value = "";
+      bodyIn.value = "";
+      composer.hidden = true;
+      curIdx = allNotes().length - 1;
+      playSoftChime([523.25, 659.25, 783.99], 0.03);
+      render(true);
+    });
+  }
+
+  render(false);
+}
+
+/* ---------- Gift I Vinyl Turntable + Hero + Clean Floating Music Capsule ---------- */
 let musicCtl = null;
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
@@ -863,10 +1323,17 @@ function initMusicPlayer() {
   const info = $("#musicInfo");
   const scrub = $("#musicScrub");
   const timeEl = $("#musicTime");
-  const muteBtn = $("#musicMuteBtn");
   const collapseBtn = $("#musicCollapseBtn");
+
   const heroBtn = $("#heroPlayBtn");
   const heroLabel = $("#heroPlayLabel");
+
+  const vinylCab = $("#vinylCabinet");
+  const vinylBtn = $("#vinylPlayBtn");
+  const vinylLabel = $("#vinylPlayLabel");
+  const vinylScrub = $("#vinylScrub");
+  const vinylTime = $("#vinylTime");
+
   if (!btn) return;
 
   const audio = new Audio("November the 2nd.aac");
@@ -875,7 +1342,6 @@ function initMusicPlayer() {
 
   let userPaused = false;
   let ducked = false;
-  let isMuted = false;
   let scrubbing = false;
   let fadeRaf = 0;
 
@@ -887,11 +1353,16 @@ function initMusicPlayer() {
 
   const setUI = (playing, statusText) => {
     if (player) player.classList.toggle("playing", playing);
+    if (vinylCab) vinylCab.classList.toggle("is-playing", playing);
     setBtnIcon(btn, playing ? "pause" : "play");
     btn.setAttribute("aria-pressed", String(playing));
     if (heroBtn) {
       setBtnIcon(heroBtn, playing ? "pause" : "play");
       if (heroLabel) heroLabel.textContent = playing ? "Pause our song" : "Play our song";
+    }
+    if (vinylBtn) {
+      setBtnIcon(vinylBtn, playing ? "pause" : "play");
+      if (vinylLabel) vinylLabel.textContent = playing ? "Lift the needle" : "Drop the needle";
     }
     if (info && statusText) info.textContent = statusText;
     if ("mediaSession" in navigator) {
@@ -906,11 +1377,8 @@ function initMusicPlayer() {
     const step = (now) => {
       const p = Math.min(1, (now - t0) / ms);
       audio.volume = Math.max(0, Math.min(1, v0 + (targetVol - v0) * p));
-      if (p < 1) {
-        fadeRaf = requestAnimationFrame(step);
-      } else if (onDone) {
-        onDone();
-      }
+      if (p < 1) fadeRaf = requestAnimationFrame(step);
+      else if (onDone) onDone();
     };
     fadeRaf = requestAnimationFrame(step);
   };
@@ -919,11 +1387,11 @@ function initMusicPlayer() {
   const disarm = () => gestures.forEach((t) => document.removeEventListener(t, arm, true));
 
   const play = () => {
-    audio.volume = isMuted ? 0 : 0;
+    audio.volume = 0;
     return audio
       .play()
       .then(() => {
-        fadeTo(isMuted ? 0 : 1, 1400);
+        fadeTo(1, 1300);
         setUI(true, innerWidth <= 520 ? "November the 2nd" : "November the 2nd \u00b7 Adhitya");
         disarm();
       })
@@ -936,7 +1404,7 @@ function initMusicPlayer() {
 
   const pause = (smooth = false) => {
     if (smooth && !audio.paused) {
-      fadeTo(0, 360, () => audio.pause());
+      fadeTo(0, 340, () => audio.pause());
     } else {
       cancelAnimationFrame(fadeRaf);
       audio.pause();
@@ -961,6 +1429,7 @@ function initMusicPlayer() {
     if (userPaused || !audio.paused || audio.error) return;
     if (player && player.contains(e.target)) return;
     if (heroBtn && heroBtn.contains(e.target)) return;
+    if (vinylBtn && vinylBtn.contains(e.target)) return;
     if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
     play();
   }
@@ -971,66 +1440,57 @@ function initMusicPlayer() {
     }
     togglePlayback();
   });
-
-  if (heroBtn) {
-    heroBtn.addEventListener("click", togglePlayback);
-  }
-
-  if (muteBtn) {
-    muteBtn.addEventListener("click", () => {
-      isMuted = !isMuted;
-      audio.muted = isMuted;
-      muteBtn.setAttribute("aria-pressed", String(isMuted));
-      setBtnIcon(muteBtn, isMuted ? "mute" : "volume");
-    });
-  }
+  if (heroBtn) heroBtn.addEventListener("click", togglePlayback);
+  if (vinylBtn) vinylBtn.addEventListener("click", togglePlayback);
 
   if (collapseBtn && player) {
-    collapseBtn.addEventListener("click", () => {
-      player.classList.toggle("is-compact");
-    });
+    collapseBtn.addEventListener("click", () => player.classList.toggle("is-compact"));
   }
 
-  const fmtDisplayTime = (cur, dur) =>
+  const fmtMiniTime = (cur, dur) =>
     innerWidth <= 520 ? fmtTime(cur) : `${fmtTime(cur)} / ${fmtTime(dur)}`;
 
-  const updateProgress = () => {
-    if (!scrub || scrubbing || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
-    const pct = (audio.currentTime / audio.duration) * 100;
-    scrub.value = String(pct);
-    scrub.style.setProperty("--prog", `${pct.toFixed(2)}%`);
-    if (timeEl) timeEl.textContent = fmtDisplayTime(audio.currentTime, audio.duration);
+  const syncScrubbers = (pct, cur, dur) => {
+    [scrub, vinylScrub].forEach((s) => {
+      if (!s) return;
+      s.value = String(pct);
+      s.style.setProperty("--prog", `${pct.toFixed(2)}%`);
+    });
+    if (timeEl) timeEl.textContent = fmtMiniTime(cur, dur);
+    if (vinylTime) vinylTime.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
   };
 
-  audio.addEventListener("timeupdate", updateProgress);
+  audio.addEventListener("timeupdate", () => {
+    if (scrubbing || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const pct = (audio.currentTime / audio.duration) * 100;
+    syncScrubbers(pct, audio.currentTime, audio.duration);
+  });
+
   audio.addEventListener("loadedmetadata", () => {
-    if (timeEl && Number.isFinite(audio.duration)) {
-      timeEl.textContent = fmtDisplayTime(0, audio.duration);
-    }
+    if (Number.isFinite(audio.duration)) syncScrubbers(0, 0, audio.duration);
   });
   audio.addEventListener("error", () => {
     setUI(false, "Music unavailable");
     disarm();
   });
 
-  if (scrub) {
-    scrub.addEventListener("input", () => {
+  [scrub, vinylScrub].forEach((s) => {
+    if (!s) return;
+    s.addEventListener("input", () => {
       scrubbing = true;
-      const pct = parseFloat(scrub.value) || 0;
-      scrub.style.setProperty("--prog", `${pct}%`);
-      if (Number.isFinite(audio.duration) && timeEl) {
-        timeEl.textContent = `${fmtTime((pct / 100) * audio.duration)} / ${fmtTime(audio.duration)}`;
-      }
+      const pct = parseFloat(s.value) || 0;
+      const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+      syncScrubbers(pct, (pct / 100) * dur, dur);
     });
-    const commitScrub = () => {
+    const commit = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        audio.currentTime = ((parseFloat(scrub.value) || 0) / 100) * audio.duration;
+        audio.currentTime = ((parseFloat(s.value) || 0) / 100) * audio.duration;
       }
       scrubbing = false;
     };
-    scrub.addEventListener("change", commitScrub);
-    scrub.addEventListener("pointerup", commitScrub);
-  }
+    s.addEventListener("change", commit);
+    s.addEventListener("pointerup", commit);
+  });
 
   if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
     navigator.mediaSession.metadata = new MediaMetadata({
@@ -1060,7 +1520,7 @@ function initMusicPlayer() {
   play();
 }
 
-/* ---------- dialogs & chapter story reader ---------- */
+/* ---------- dialogs & Chapter Story Reader with 01–09 Quick-Jump Bar ---------- */
 let lastFocus = null;
 
 function trapTab(e) {
@@ -1068,7 +1528,7 @@ function trapTab(e) {
   const box = $(".image-lightbox-overlay") || $(".popup-modal.active");
   if (!box) return;
   const focusables = $$(
-    'button, a[href], input, video[controls], [tabindex]:not([tabindex="-1"])',
+    'button, a[href], input, textarea, video[controls], [tabindex]:not([tabindex="-1"])',
     box
   ).filter((el) => !el.hidden && !el.disabled && el.getClientRects().length);
   if (!focusables.length) {
@@ -1138,11 +1598,26 @@ function initPopups() {
   const metaEl = $("#memoryPopupMeta");
   const titleEl = $("#memoryPopupTitle");
   const bodyEl = $("#memoryPopupContent");
+  const jumpBar = $("#chapterJumpBar");
   const box = $(".popup-content", memory);
   const prevB = $("#memoryPrevBtn");
   const nextB = $("#memoryNextBtn");
   const countEl = $("#memoryCount");
   let cur = 0;
+
+  const jumpPills = [];
+  if (jumpBar && !jumpBar.children.length) {
+    cards.forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chapter-jump-pill";
+      b.textContent = String(i + 1).padStart(2, "0");
+      b.setAttribute("aria-label", `Jump to chapter ${i + 1}`);
+      b.addEventListener("click", () => show(i, i >= cur ? 1 : -1));
+      jumpBar.appendChild(b);
+      jumpPills.push(b);
+    });
+  }
 
   function show(i, dir) {
     if (i < 0 || i >= cards.length) return;
@@ -1155,6 +1630,7 @@ function initPopups() {
     if (countEl) countEl.textContent = `${i + 1} / ${cards.length}`;
     if (prevB) prevB.disabled = i === 0;
     if (nextB) nextB.disabled = i === cards.length - 1;
+    jumpPills.forEach((p, idx) => p.classList.toggle("active", idx === i));
     if (dir && !REDUCE && titleEl && bodyEl) {
       [metaEl, titleEl, bodyEl].forEach((n) => {
         if (!n || !n.animate) return;
@@ -1163,7 +1639,7 @@ function initPopups() {
             { opacity: 0, transform: `translateX(${dir * 22}px)` },
             { opacity: 1, transform: "none" },
           ],
-          { duration: 360, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          { duration: 340, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
         );
       });
     }
@@ -1178,7 +1654,6 @@ function initPopups() {
     else if (e.key === "ArrowLeft") show(cur - 1, -1);
   });
 
-  // Touch swipe inside chapter story reader
   let sx = 0,
     sy = 0;
   if (box) {
@@ -1220,7 +1695,7 @@ function initPopups() {
   });
 }
 
-/* ---------- cinema lightbox (zoom, swipe, filmstrip, slideshow, video ducking) ---------- */
+/* ---------- bulletproof full-frame Cinema Lightbox (Zoom, Favorite, Swipe, Filmstrip) ---------- */
 function openLightbox(list, start, options = {}) {
   if ($(".image-lightbox-overlay") || !list || !list.length) return;
   const opener = document.activeElement;
@@ -1241,7 +1716,6 @@ function openLightbox(list, start, options = {}) {
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-label", "Memory viewer");
 
-  // Slideshow top progress bar
   const sBar = document.createElement("div");
   sBar.className = "lb-slideshow-bar";
   const sProg = document.createElement("div");
@@ -1249,7 +1723,6 @@ function openLightbox(list, start, options = {}) {
   sBar.appendChild(sProg);
   overlay.appendChild(sBar);
 
-  // Top bar
   const topbar = document.createElement("div");
   topbar.className = "lb-topbar";
 
@@ -1279,13 +1752,22 @@ function openLightbox(list, start, options = {}) {
     return b;
   };
 
+  const favBtn = mkBtn("Favorite memory", "heart", () => {
+    const item = list[idx];
+    if (!item) return;
+    const on = toggleMediaFav(item.src);
+    syncFavBtn(on);
+    if (on && !REDUCE) {
+      const r = favBtn.getBoundingClientRect();
+      heartBurst(r.left + r.width / 2, r.top + r.height / 2, 8);
+    }
+  });
   const slideBtn = mkBtn("Toggle slideshow", "play", () => setSlideshow(!slideshowOn));
   const zoomBtn = mkBtn("Zoom photo", "zoom-in", () => toggleZoom());
   const closeBtn = mkBtn("Close viewer", "close", requestClose);
   topbar.append(meta, controls);
   overlay.appendChild(topbar);
 
-  // Stage
   const stage = document.createElement("div");
   stage.className = "image-lightbox-stage";
 
@@ -1310,7 +1792,6 @@ function openLightbox(list, start, options = {}) {
   stage.appendChild(mediaSlot);
   overlay.appendChild(stage);
 
-  // Filmstrip thumbnails
   const strip = document.createElement("div");
   strip.className = "lb-filmstrip";
   strip.setAttribute("aria-label", "Album filmstrip");
@@ -1339,6 +1820,13 @@ function openLightbox(list, start, options = {}) {
   document.body.appendChild(overlay);
   document.body.classList.add("popup-open");
   pushLayer(close);
+
+  function syncFavBtn(on) {
+    favBtn.classList.toggle("is-active", on);
+    favBtn.setAttribute("aria-pressed", String(on));
+    const u = favBtn.querySelector("use");
+    if (u) u.setAttribute("href", on ? "#i-heart-fill" : "#i-heart");
+  }
 
   function resetZoom() {
     zoomed = false;
@@ -1390,7 +1878,7 @@ function openLightbox(list, start, options = {}) {
     stopSlideTimer();
     if (!slideshowOn || closed) return;
     const item = list[idx];
-    if (item && item.type === "video") return; // wait for video to end
+    if (item && item.type === "video") return;
     const dur = 4200;
     if (!REDUCE && sProg.animate) {
       slideAnim = sProg.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
@@ -1455,15 +1943,16 @@ function openLightbox(list, start, options = {}) {
     if (!REDUCE && el.animate) {
       el.animate(
         [
-          { opacity: 0, transform: `translateX(${dir * 32}px) scale(0.97)` },
+          { opacity: 0, transform: `translateX(${dir * 28}px) scale(0.975)` },
           { opacity: 1, transform: "none" },
         ],
-        { duration: 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+        { duration: 300, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
       );
     }
 
     countEl.textContent = `${idx + 1} / ${list.length}`;
     albumEl.textContent = item.album || "Our Memories";
+    syncFavBtn(mediaFavs.has(item.src));
     prevBtn.hidden = nextBtn.hidden = list.length < 2;
     slideBtn.hidden = list.length < 2;
 
@@ -1473,7 +1962,6 @@ function openLightbox(list, start, options = {}) {
       if (on) tb.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", inline: "center", block: "nearest" });
     });
 
-    // Preload neighbors
     [1, -1].forEach((d) => {
       const next = list[(idx + d + list.length) % list.length];
       if (next && next.type !== "video") {
@@ -1519,11 +2007,12 @@ function openLightbox(list, start, options = {}) {
       if (!zoomed) toggleZoom();
     } else if (e.key === "-" || e.key === "0") {
       if (zoomed) resetZoom();
+    } else if (e.key.toLowerCase() === "f") {
+      favBtn.click();
     }
   }
   document.addEventListener("keydown", onKey);
 
-  // Click backdrop to close
   stage.addEventListener("click", (e) => {
     if (e.target === stage || e.target === mediaSlot) {
       if (zoomed) resetZoom();
@@ -1531,7 +2020,6 @@ function openLightbox(list, start, options = {}) {
     }
   });
 
-  // Pointer drag: pan when zoomed, swipe-to-nav or swipe-down-to-close when unzoomed
   let dragging = false;
   let startX = 0,
     startY = 0,
@@ -1580,13 +2068,9 @@ function openLightbox(list, start, options = {}) {
     const dy = e.clientY - startY;
     overlay.style.background = "";
     if (zoomed) return;
-    if (dy > 110 && Math.abs(dy) > Math.abs(dx) * 1.3) {
-      requestClose();
-    } else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      go(dx < 0 ? 1 : -1);
-    } else if (currentMedia) {
-      currentMedia.style.transform = "";
-    }
+    if (dy > 110 && Math.abs(dy) > Math.abs(dx) * 1.3) requestClose();
+    else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) go(dx < 0 ? 1 : -1);
+    else if (currentMedia) currentMedia.style.transform = "";
   };
 
   stage.addEventListener("pointerup", endDrag);
@@ -1598,7 +2082,7 @@ function openLightbox(list, start, options = {}) {
   closeBtn.focus({ preventScroll: true });
 }
 
-/* ---------- gallery covers, album switcher modal & slideshow launcher ---------- */
+/* ---------- Collector's Archive: Fan-Peek Albums + Filterable 36-Item Wall + Modal ---------- */
 function initGalleryAndLightbox() {
   const popup = $("#galleryPopup");
   const grid = $("#popupGalleryGrid");
@@ -1606,16 +2090,28 @@ function initGalleryAndLightbox() {
   const titleEl = $("#galleryPopupTitle");
   const kickerEl = $("#galleryPopupKicker");
   const modalSlideBtn = $("#modalSlideshowBtn");
-  if (!popup || !grid) return;
+
+  const albumsView = $("#albumsView");
+  const exhibitionView = $("#exhibitionView");
+  const exFilters = $("#exhibitionFilters");
+  const exGrid = $("#exhibitionGrid");
+  const viewSwitchBtns = $$(".view-switch-btn");
+  const viewFavsBtn = $("#viewFavoritesBtn");
+  const startSlideBtn = $("#startSlideshowBtn");
 
   let activeAlbumKey = "galleryTrigger";
+  let activeWallFilter = "all-memories";
 
-  popup.addEventListener("closed", () => {
-    grid.replaceChildren();
-    if (musicCtl) musicCtl.duck(false);
-  });
+  saveMediaFavs();
 
-  // Build album switcher tabs once
+  if (popup) {
+    popup.addEventListener("closed", () => {
+      if (grid) grid.replaceChildren();
+      if (musicCtl) musicCtl.duck(false);
+    });
+  }
+
+  // Modal album switcher tabs
   if (tabsWrap && !tabsWrap.children.length) {
     albumMeta.forEach((m) => {
       const b = document.createElement("button");
@@ -1624,12 +2120,13 @@ function initGalleryAndLightbox() {
       b.setAttribute("role", "tab");
       b.dataset.album = m.key;
       b.textContent = m.short;
-      b.addEventListener("click", () => populate(m.key));
+      b.addEventListener("click", () => populateModal(m.key));
       tabsWrap.appendChild(b);
     });
   }
 
-  function populate(key) {
+  function populateModal(key) {
+    if (!grid) return;
     activeAlbumKey = galleryAssets[key] ? key : "all-memories";
     const meta = albumMeta.find((m) => m.key === activeAlbumKey) || albumMeta[0];
     if (titleEl) titleEl.textContent = meta.title;
@@ -1656,11 +2153,8 @@ function initGalleryAndLightbox() {
       img.loading = "lazy";
       img.decoding = "async";
       img.alt = `${item.album || "Our memory"} #${idx + 1}`;
-      if (item.type === "video") {
-        img.src = posterOf(item.src);
-      } else {
-        setSrc(img, thumb(item.src), item.src);
-      }
+      if (item.type === "video") img.src = posterOf(item.src);
+      else setSrc(img, thumb(item.src), item.src);
       img.addEventListener("load", () => {
         if (img.naturalWidth > img.naturalHeight * 1.1) cell.classList.add("is-landscape");
         cell.classList.add("loaded");
@@ -1683,13 +2177,14 @@ function initGalleryAndLightbox() {
   }
 
   function openAlbum(key, trigger) {
-    populate(key);
-    openPopup(popup, trigger);
+    populateModal(key);
+    if (popup) openPopup(popup, trigger);
   }
 
-  // Album grid covers
+  // Album covers + 2 backing hover fan-peek cards
   $$(".gallery-item").forEach((el) => {
     const items = galleryAssets[el.id] || [];
+    const coverFrame = $(".gallery-cover-frame", el) || el;
     const first = items[0];
     if (first) {
       const img = new Image();
@@ -1701,8 +2196,25 @@ function initGalleryAndLightbox() {
       img.addEventListener("load", () => el.classList.add("has-cover"));
       setSrc(img, coverSrc, first.type === "video" ? coverSrc : first.src);
       if (img.complete && img.naturalWidth > 0) el.classList.add("has-cover");
-      el.prepend(img);
+      coverFrame.prepend(img);
     }
+
+    // Fan-out preview prints on desktop fine-pointer
+    if (FINE && items.length >= 3) {
+      [items[1], items[2]].forEach((peekItem, pIdx) => {
+        const peek = document.createElement("div");
+        peek.className = `album-peek album-peek-${pIdx + 1}`;
+        peek.setAttribute("aria-hidden", "true");
+        const pImg = new Image();
+        pImg.loading = "lazy";
+        pImg.decoding = "async";
+        pImg.alt = "";
+        pImg.src = peekItem.type === "video" ? posterOf(peekItem.src) : thumb(peekItem.src);
+        peek.appendChild(pImg);
+        el.prepend(peek);
+      });
+    }
+
     el.setAttribute("role", "button");
     el.tabIndex = 0;
     const label = el.dataset.albumTitle || "Memories album";
@@ -1717,25 +2229,130 @@ function initGalleryAndLightbox() {
     });
   });
 
-  // Flanking hero keepsake prints open their album directly
-  $$("[data-open-album]").forEach((el) => {
-    const open = () => openAlbum(el.getAttribute("data-open-album"), el);
-    el.addEventListener("click", open);
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        open();
-      }
-    });
-  });
+  // Inline Exhibition Wall (All 36 + Favorites filter)
+  const wallFilters = [
+    ...albumMeta,
+    { key: "favorites", short: "Favorites \u2665", title: "My Favorites" },
+  ];
 
-  // Browse all 36 & Start slideshow buttons
-  const viewAllBtn = $("#viewAllMemoriesBtn");
-  if (viewAllBtn) {
-    viewAllBtn.addEventListener("click", () => openAlbum("all-memories", viewAllBtn));
+  if (exFilters && !exFilters.children.length) {
+    wallFilters.forEach((f) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "album-tab";
+      b.setAttribute("role", "tab");
+      b.dataset.filter = f.key;
+      b.textContent = f.short;
+      b.addEventListener("click", () => renderWall(f.key));
+      exFilters.appendChild(b);
+    });
   }
 
-  const startSlideBtn = $("#startSlideshowBtn");
+  function renderWall(filterKey) {
+    if (!exGrid) return;
+    activeWallFilter = filterKey;
+    if (exFilters) {
+      $$(".album-tab", exFilters).forEach((b) => {
+        const on = b.dataset.filter === activeWallFilter;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+    }
+    const list =
+      activeWallFilter === "favorites"
+        ? galleryAssets["all-memories"].filter((a) => mediaFavs.has(a.src))
+        : galleryAssets[activeWallFilter] || galleryAssets["all-memories"];
+
+    exGrid.replaceChildren();
+    if (!list.length) {
+      const empty = document.createElement("div");
+      empty.className = "ex-empty";
+      empty.textContent = "Tap the heart on any photo or video to save your favorites here.";
+      exGrid.appendChild(empty);
+      return;
+    }
+
+    list.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "ex-card";
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", `Open ${item.album} ${idx + 1}`);
+
+      const img = new Image();
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = `${item.album} #${idx + 1}`;
+      if (item.type === "video") img.src = posterOf(item.src);
+      else setSrc(img, thumb(item.src), item.src);
+      img.addEventListener("load", () => {
+        if (img.naturalWidth > img.naturalHeight * 1.1) card.classList.add("is-landscape");
+      });
+      card.appendChild(img);
+
+      if (item.type === "video") {
+        const pill = document.createElement("span");
+        pill.className = "popup-video-pill";
+        pill.setAttribute("aria-hidden", "true");
+        pill.innerHTML =
+          '<span class="popup-video-circle"><svg class="ic"><use href="#i-play"/></svg></span>';
+        card.appendChild(pill);
+      }
+
+      const fBtn = document.createElement("button");
+      fBtn.type = "button";
+      const isFav = mediaFavs.has(item.src);
+      fBtn.className = "ex-fav-btn" + (isFav ? " is-faved" : "");
+      fBtn.setAttribute("aria-label", isFav ? "Remove from favorites" : "Add to favorites");
+      fBtn.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-${isFav ? "heart-fill" : "heart"}"/></svg>`;
+      fBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const nowFav = toggleMediaFav(item.src);
+        fBtn.classList.toggle("is-faved", nowFav);
+        const u = fBtn.querySelector("use");
+        if (u) u.setAttribute("href", nowFav ? "#i-heart-fill" : "#i-heart");
+        if (nowFav && !REDUCE) {
+          const r = fBtn.getBoundingClientRect();
+          heartBurst(r.left + r.width / 2, r.top + r.height / 2, 7);
+        }
+      });
+      card.appendChild(fBtn);
+
+      const open = () => openLightbox(list, idx);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+      exGrid.appendChild(card);
+    });
+  }
+
+  const switchView = (mode, wallFilter) => {
+    viewSwitchBtns.forEach((b) => {
+      const on = b.dataset.view === mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    if (albumsView) albumsView.hidden = mode !== "albums";
+    if (exhibitionView) exhibitionView.classList.toggle("active", mode === "wall");
+    if (mode === "wall") renderWall(wallFilter || activeWallFilter);
+  };
+
+  viewSwitchBtns.forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+
+  if (viewFavsBtn) {
+    viewFavsBtn.addEventListener("click", () => switchView("wall", "favorites"));
+  }
+
+  favListeners.add(() => {
+    if (exhibitionView && exhibitionView.classList.contains("active")) {
+      renderWall(activeWallFilter);
+    }
+  });
+
   if (startSlideBtn) {
     startSlideBtn.addEventListener("click", () => {
       const photosOnly = galleryAssets["all-memories"].filter((a) => a.type === "image");
@@ -1763,19 +2380,7 @@ const JAKARTA = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
-const YEAR_WORDS = [
-  "zero",
-  "one",
-  "two",
-  "three",
-  "four",
-  "five",
-  "six",
-  "seven",
-  "eight",
-  "nine",
-  "ten",
-];
+const YEAR_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const shownClock = {};
 let TOTAL_DAYS = 0;
 let CURRENT_HOUR = 0;
@@ -1867,7 +2472,6 @@ function updateCountdown() {
   const orbit = $("#yearOrbitFill");
   if (orbit) orbit.style.width = `${yearPct.toFixed(1)}%`;
 
-  // Dynamic next milestone ribbon in Chapter II
   const nextRound = Math.ceil((total + 1) / 100) * 100;
   const untilRound = nextRound - total;
   const dayM = $("#nextDayMilestone");
@@ -1895,7 +2499,7 @@ function updateCountdown() {
       done = !!sessionStorage.getItem("annivConfetti");
       sessionStorage.setItem("annivConfetti", "1");
     } catch (e) {}
-    if (!done) setTimeout(() => heartConfetti(56), 1100);
+    if (!done) setTimeout(() => heartConfetti(52), 1100);
   }
 }
 
@@ -1930,7 +2534,7 @@ function initStats() {
     }
     const t0 = performance.now();
     const step = (now) => {
-      const p = Math.min(1, (now - t0) / 1600);
+      const p = Math.min(1, (now - t0) / 1500);
       el.textContent = fmt(end * (1 - Math.pow(1 - p, 4)));
       if (p < 1) requestAnimationFrame(step);
     };
@@ -1949,7 +2553,7 @@ function initStats() {
           run(e.target);
         }
       }),
-    { threshold: 0.4 }
+    { threshold: 0.35 }
   );
   els.forEach((el) => io.observe(el));
 }
@@ -2048,8 +2652,6 @@ function initScrollFx() {
   const ring = $("#scrollRingFill");
   const lane = $("#memoryLane");
   const memItems = lane ? $$(".memory-item", lane) : [];
-  const printL = $("#heroPrintLeft");
-  const printR = $("#heroPrintRight");
   const ringCirc = 2 * Math.PI * 22;
 
   let fill = null;
@@ -2079,13 +2681,6 @@ function initScrollFx() {
     if (topBtn) topBtn.classList.toggle("active", y > 320);
     if (ring) ring.style.strokeDashoffset = (ringCirc * (1 - pct)).toFixed(2);
 
-    // Subtle keepsake print parallax in hero on wide desktop
-    if (!REDUCE && innerWidth >= 1240 && y < innerHeight * 1.2) {
-      if (printL) printL.style.translate = `0 ${(y * -0.09).toFixed(1)}px`;
-      if (printR) printR.style.translate = `0 ${(y * 0.08).toFixed(1)}px`;
-    }
-
-    // Memory lane drawn spine + traveling heart + reached milestones
     if (fill && lane) {
       const r = lane.getBoundingClientRect();
       const triggerY = innerHeight * 0.56;
@@ -2123,17 +2718,21 @@ document.addEventListener("DOMContentLoaded", () => {
     initIntro,
     initThemeToggle,
     initMobileNav,
+    initPolaroidDeck,
+    initGiftVault,
+    initLoveLock,
+    initLoveLetter,
+    initKeepsakeJar,
     initCountdown,
     initStats,
     initReveal,
     initPopups,
     initGalleryAndLightbox,
-    initLoveLock,
-    initLoveLetter,
     initHeartSender,
     initScrollFx,
     initNavSpy,
     initCustomCursor,
+    initMagneticButtons,
     initCardSpotlight,
   ].forEach(safe);
 
@@ -2143,6 +2742,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   (window.requestIdleCallback || ((f) => setTimeout(f, 180)))(() => {
-    [createHearts, initAmbientPause].forEach(safe);
+    safe(initPetalCanvas);
   });
 });
